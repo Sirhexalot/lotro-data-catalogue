@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-07",
- "generated_utc": "2026-12-07T21:21:45Z",
+ "generated_utc": "2026-12-07T21:52:15Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -91,10 +91,10 @@
   {
    "name": "catalogue.json.gz",
    "group": "quests",
-   "size": 1833326,
-   "sha256": "b7162889970a932925a542193ea4e1c6dc671735f394e5c409f988a2578526e8",
+   "size": 1833318,
+   "sha256": "784d55b76c5e5d0a21b332f13f288c7e3f0e7258db9ece01d7cb0784cfc22b27",
    "uncompressed_size": 23927138,
-   "uncompressed_sha256": "6f2168b6cd6ead2b89a1c30e02e11a8eb59a9ee023f3cbcef2c8ab28cd02cd51"
+   "uncompressed_sha256": "239e12a0a846451812fae3c6784ef1707bb103111222f3795dab3a4b1e45b037"
   },
   {
    "name": "class-enums.json.gz",
@@ -275,10 +275,10 @@
   {
    "name": "professions.json.gz",
    "group": "classes",
-   "size": 2592,
-   "sha256": "0a94177ab94b0c0b82bd1df198e6f8d02fba28d31b9c2e9bc50b0514fa737ed7",
-   "uncompressed_size": 6299,
-   "uncompressed_sha256": "b5ae17e39ae76228a110376d2d3e1ba52d6d0b5ebfbfa665edc9da70f234d1bd"
+   "size": 3728,
+   "sha256": "1aa4626e2c78c2158d05ccbcdf44120203afc40f9720b315fb5d2a6ea1239315",
+   "uncompressed_size": 8678,
+   "uncompressed_sha256": "7ad952b8cde02a9f6f8e254ff9847e5169aadbaf05741555f054103fc6efe700"
   },
   {
    "name": "races.json.gz",
@@ -291,18 +291,18 @@
   {
    "name": "recipe-edges.json.gz",
    "group": "recipes",
-   "size": 197974,
-   "sha256": "a35014c8c4c37caf973d2063eb0b831da992b38857337bf6bbef015f4ffd93d7",
-   "uncompressed_size": 6610264,
-   "uncompressed_sha256": "51ea8685f36521c18dca992524401c38ba483750b6ddaadea8a4c98a65a7a881"
+   "size": 198170,
+   "sha256": "22a5177e3b8b65a3e668b4b0eb9873f75d6f108e256a681ab739d10879a9f401",
+   "uncompressed_size": 6616491,
+   "uncompressed_sha256": "5512ef460e71f0a79ab800f976efe48fc73d4be2d37e55f68c3b506a3b2ee7c9"
   },
   {
    "name": "recipes.json.gz",
    "group": "recipes",
-   "size": 517820,
-   "sha256": "9f562b9cb879ff7a12a9598bc41ffece6a24d3e53fd18b1510e6d327fc502216",
-   "uncompressed_size": 5584169,
-   "uncompressed_sha256": "eaf0c8153c145111e3d6ce877e3a583a5a6040b43cad2efb28f01acb56cd4a33"
+   "size": 517955,
+   "sha256": "5fe130406862460314ecc9b2f7af1bc53dbf644faff97bd7c1283d97de327eef",
+   "uncompressed_size": 5586798,
+   "uncompressed_sha256": "8caf2e17209a6d264838de0ec97c136998675b87011fb5a4ea9168f5f738b6e7"
   },
   {
    "name": "skills.json.gz",
@@ -363,10 +363,10 @@
   {
    "name": "vendors.json.gz",
    "group": "vendors",
-   "size": 746380,
-   "sha256": "f3a92f6297cccda2e23de5ec29fdc951c73eb1c0ddb95f27f772f4fb19371f35",
+   "size": 745738,
+   "sha256": "3a12cae91a3b675ee1c2b55a78969984dae4dbec78eaa6c77261f630ca17c75d",
    "uncompressed_size": 7234916,
-   "uncompressed_sha256": "0c51010625fcad2ba3d0ee619d191f746ec1a94b13e2ed620ab065061bb796f0"
+   "uncompressed_sha256": "4f6e25cd22f73987f5c49211e647af59e3d583c035d97a7c7b4106b5532a65ba"
   },
   {
    "name": "virtues.json.gz",
