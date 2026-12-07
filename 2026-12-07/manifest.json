@@ -2,7 +2,7 @@
  "schema": 1,
  "kind": "catalogue-build",
  "build": "2026-12-07",
- "generated_utc": "2026-12-07T10:46:49Z",
+ "generated_utc": "2026-12-07T11:08:33Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -51,7 +51,8 @@
    "mobs.json.gz",
    "stats.json.gz",
    "titles.json.gz",
-   "travel.json.gz"
+   "travel.json.gz",
+   "virtues.json.gz"
   ]
  },
  "files": [
@@ -98,10 +99,10 @@
   {
    "name": "classes.json.gz",
    "group": "classes",
-   "size": 30799,
-   "sha256": "4d58b991728a12551ccd770d2762f98b62e5636f8a9307b03fb698f79bbbca0b",
-   "uncompressed_size": 118132,
-   "uncompressed_sha256": "7da8a699f516cb214581afc5b089496543b28ddb73537377455ef7f77ee46855"
+   "size": 31007,
+   "sha256": "5c027cd86c56bc719141bb3496c2a80c2c023bf94258e55dad30378527d1f8d2",
+   "uncompressed_size": 118850,
+   "uncompressed_sha256": "04559c016594e1a2862737ecb00afc1a108dfae79e3587c5856755a161e13716"
   },
   {
    "name": "container-edges.json.gz",
@@ -298,10 +299,18 @@
   {
    "name": "vendors.json.gz",
    "group": "vendors",
-   "size": 745440,
-   "sha256": "573e2e4f07f790c8431cf2b65e29d7d138f4676bd0a904a84ef1f2a9466cb538",
+   "size": 745822,
+   "sha256": "a9f528d621cb0565ac8ce124a57f6412b4968880056351aac9fd627e0efc3a82",
    "uncompressed_size": 7234889,
-   "uncompressed_sha256": "17d1bb45ecdee2a1fefc818acd6cbf481c60c765e46241383ab17d0c502301c3"
+   "uncompressed_sha256": "4b8ab6a67754666080af098c8c343b7739f8e99a599dde13571264d119223939"
+  },
+  {
+   "name": "virtues.json.gz",
+   "group": "world",
+   "size": 591,
+   "sha256": "f61ef89a16e6bd46232674f4ed2d28f8f0cfab1391ff38e7f422fa659eba3f09",
+   "uncompressed_size": 1643,
+   "uncompressed_sha256": "b4c122a2a4ed151208a901fe70afce80b97b941b3bd4c50a1d4442c805a1b119"
   }
  ]
 }

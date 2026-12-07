@@ -36,7 +36,7 @@ fetch only what it needs:
 
 | Group | Files | Packed |
 |---|---|---|
-| `quests` | `catalogue.json`, `catalogue-details-<lang>.json`, `edges-<lang>.json` | 16.5 MB |
+| `quests` | `catalogue.json`, `catalogue-details-<lang>.json`, `edges-<lang>.json` | 16.6 MB |
 | `items` | `items.json`, `item-edges.json`, `item-sets.json` | 8.6 MB |
 | `recipes` | `recipes.json`, `recipe-edges.json` | 0.7 MB |
 | `vendors` | `vendors.json`, `vendor-edges.json` | 1.3 MB |
@@ -44,7 +44,7 @@ fetch only what it needs:
 | `instances` | `instances.json`, `instance-edges.json` | 0.1 MB |
 | `landmarks` | `landmarks.json` | 0.2 MB |
 | `classes` | `classes.json`, `class-enums.json`, `skills.json`, `effects.json`, `traits.json`, `trait-trees.json` | 1.4 MB |
-| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json` | 2.0 MB |
+| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json` | 1.9 MB |
 
 Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 
@@ -61,10 +61,11 @@ Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 | instance | 167 |
 | landmark | 2,809 |
 | item set | 2,223 |
-| class | 12 |
+| class | 12 playable + 7 monster-player |
 | trait | 3,929 |
 | skill | 13,620 |
 | title | 3,146 |
+| virtue | 20 |
 
 Hidden quests and deeds (test and developer content) stay in the data and are
 **flagged**, not dropped, so a consumer can decide. See `hidden` /

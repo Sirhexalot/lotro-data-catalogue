@@ -151,6 +151,12 @@ def main() -> int:
     classes = data('classes.json')
     if classes:
         known['class'] = {row['key'] for row in classes.get('classes') or []}
+        # Monster-player classes have no class record; the file lists them so
+        # item bindings resolve instead of dangling.
+        known['class'] |= {row['key'] for row in classes.get('monster_play') or []}
+    virtues = data('virtues.json')
+    if virtues:
+        known['virtue'] = {row['id'] for row in virtues.get('virtues') or []}
     titles = data('titles.json')
     if titles:
         known['title'] = set(titles.get('titles') or {})
@@ -186,13 +192,11 @@ def main() -> int:
                 problems.append('%s: %s: unknown source %s %s'
                                 % (name, kind, src['type'], src['id']))
                 bad += 1
-            if dst['type'] in known and dst['id'] in known[dst['type']]:
-                pass
-            elif dst['type'] in known:
-                # The class table holds the playable classes; the item export
-                # names monster-player classes too. They are reported, not
-                # treated as broken references.
-                external[dst['type']] = external.get(dst['type'], 0) + 1
+            if dst['type'] in known:
+                if dst['id'] not in known[dst['type']]:
+                    problems.append('%s: %s: unknown target %s %s'
+                                    % (name, kind, dst['type'], dst['id']))
+                    bad += 1
             else:
                 external[dst['type']] = external.get(dst['type'], 0) + 1
         notes.append('%s: %d edges, %d problems' % (name, len(edges), bad))
