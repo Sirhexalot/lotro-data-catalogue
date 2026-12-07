@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-07",
- "generated_utc": "2026-12-07T21:05:30Z",
+ "generated_utc": "2026-12-07T21:21:45Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -67,34 +67,34 @@
   {
    "name": "catalogue-details-de.json.gz",
    "group": "quests",
-   "size": 5068941,
-   "sha256": "c0c91b890f5bf8d0db6f58b7fc36f876f61834f0736e1b680b64bf1c463a42b5",
-   "uncompressed_size": 37535113,
-   "uncompressed_sha256": "925d668c576f41682529afe5f2b578f53258a073d7cd27d75f5400c22cce98ba"
+   "size": 5068969,
+   "sha256": "88b1537c8dabdbdd2386a40c2a8b15da3a7fb759470b66d188592c9ee2b29ee7",
+   "uncompressed_size": 37535512,
+   "uncompressed_sha256": "a6be34c9725d5f087ce5f977ef13f5bc2129da5c33709b5219e387cf69076735"
   },
   {
    "name": "catalogue-details-en.json.gz",
    "group": "quests",
-   "size": 4634243,
-   "sha256": "e09377af62457aa847df0d511f3a4ba282051dcd29fff3a3d4346b69e93b964f",
-   "uncompressed_size": 35936283,
-   "uncompressed_sha256": "d412edc51283ad509784c9d00d8476f53a08c500106e0746ec46925e3f7580a3"
+   "size": 4634262,
+   "sha256": "7d339b94ba77ef458e5d929c601756909555d1b196c225077e4c6ef0c4ad0107",
+   "uncompressed_size": 35936295,
+   "uncompressed_sha256": "91672a16110c4b65a82844178846ba51caa2ca7e4579765558e531eb694f2535"
   },
   {
    "name": "catalogue-details-fr.json.gz",
    "group": "quests",
-   "size": 4977348,
-   "sha256": "4a54be30a95f6b3e9b2f58cb35a36f198552b363fa90de0ecc8151ceedc80bd5",
-   "uncompressed_size": 37617511,
-   "uncompressed_sha256": "eb97c032981d83f8b7010368d806ccf86c50e14ce07683165bd5cfbe4bed968c"
+   "size": 4977351,
+   "sha256": "e3f3bd9e586d9bf4864eb2437673ef01de251bcabc51b23c1f1fea112c7ec25f",
+   "uncompressed_size": 37617514,
+   "uncompressed_sha256": "42136e064fe9777a17a1212867df3d93da687c228251650ac55c034b57bd6c33"
   },
   {
    "name": "catalogue.json.gz",
    "group": "quests",
-   "size": 1833321,
-   "sha256": "164ba6ff2fb292925f8f0ea2aac6294a09444e047d2a337b0875fd0aa1ec885a",
+   "size": 1833326,
+   "sha256": "b7162889970a932925a542193ea4e1c6dc671735f394e5c409f988a2578526e8",
    "uncompressed_size": 23927138,
-   "uncompressed_sha256": "1fbc2107e7259ff41a62bb6f8a5ce72c1388a0c00683e544af7f94463ecc0e65"
+   "uncompressed_sha256": "6f2168b6cd6ead2b89a1c30e02e11a8eb59a9ee023f3cbcef2c8ab28cd02cd51"
   },
   {
    "name": "class-enums.json.gz",
@@ -139,10 +139,10 @@
   {
    "name": "edges-de.json.gz",
    "group": "quests",
-   "size": 448617,
-   "sha256": "915f66e5522ea5a5a49cc0f16e53e59c515348d8746772b513e710039737581f",
-   "uncompressed_size": 13683768,
-   "uncompressed_sha256": "afe379db262012adc9c45c3a58352a012ef422dcc7b14c0f30f560eb7eb49326"
+   "size": 448635,
+   "sha256": "b6adc8de072d657ee72f837be051bb14618c4422c78b54d56600d26a11cb63fc",
+   "uncompressed_size": 13684392,
+   "uncompressed_sha256": "2e4c93513805b777e17cd36aeb06aec399028bbc579ce0801a1f67f327532c50"
   },
   {
    "name": "edges-en.json.gz",
@@ -363,10 +363,10 @@
   {
    "name": "vendors.json.gz",
    "group": "vendors",
-   "size": 746306,
-   "sha256": "7bd1b6966973cebc96a493d83c43a9f4fc240fbc378f850f55ec0041f040b0e0",
+   "size": 746380,
+   "sha256": "f3a92f6297cccda2e23de5ec29fdc951c73eb1c0ddb95f27f772f4fb19371f35",
    "uncompressed_size": 7234916,
-   "uncompressed_sha256": "f5202d17c8280f154c4ebc5f31c610df067634617e86825d2467afb39ecf1b0c"
+   "uncompressed_sha256": "0c51010625fcad2ba3d0ee619d191f746ec1a94b13e2ed620ab065061bb796f0"
   },
   {
    "name": "virtues.json.gz",
