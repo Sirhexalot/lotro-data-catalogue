@@ -16,7 +16,8 @@ from the client's own files. The website that consumes it is
 
 ## Layout
 
-One directory per build, every file gzipped and pinned by size and SHA-256:
+One directory per day, named after the date; a later run of the same day
+replaces its content. Every file is gzipped and pinned by size and SHA-256:
 
 ```
 manifest.json              builds and the newest one
