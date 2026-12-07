@@ -2,7 +2,7 @@
  "schema": 1,
  "kind": "catalogue-build",
  "build": "2026-12-07",
- "generated_utc": "2026-12-07T11:08:33Z",
+ "generated_utc": "2026-12-07T11:16:35Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -179,10 +179,10 @@
   {
    "name": "instances.json.gz",
    "group": "instances",
-   "size": 9012,
-   "sha256": "7ffb0c78d6f582c5ccb2c91e8cde80e18b8bacd5bb65bccfdbf3b6d212a52c4f",
-   "uncompressed_size": 69276,
-   "uncompressed_sha256": "f85074ac4f6502d9eac408da83c5983c0dd796347f61a581993c9ab110439a81"
+   "size": 69736,
+   "sha256": "21aa5332cbdb032a6abd1e372b871e908c314a7a991c6da247921fe2279d2919",
+   "uncompressed_size": 246698,
+   "uncompressed_sha256": "3f556d38154f7fae565e6a36acbb27c83e0a2b6561f02b125b2b7a7bc4a705cb"
   },
   {
    "name": "item-edges.json.gz",
@@ -299,10 +299,10 @@
   {
    "name": "vendors.json.gz",
    "group": "vendors",
-   "size": 745822,
-   "sha256": "a9f528d621cb0565ac8ce124a57f6412b4968880056351aac9fd627e0efc3a82",
+   "size": 746438,
+   "sha256": "d6c580d306c70a69d5584cb73e9fdcce8f5a51e30fc24f2fd4d8eb54b46ebb62",
    "uncompressed_size": 7234889,
-   "uncompressed_sha256": "4b8ab6a67754666080af098c8c343b7739f8e99a599dde13571264d119223939"
+   "uncompressed_sha256": "a8cb5d4cd1702d2e35f4e3c6a835c505986f3fbaffb41c1d4bf4b77de464ef3b"
   },
   {
    "name": "virtues.json.gz",
