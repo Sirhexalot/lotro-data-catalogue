@@ -73,6 +73,8 @@ def main() -> int:
 
     problems: list[str] = []
     notes: list[str] = []
+    version = manifest.get('generator_version')
+    notes.append('generator_version: %s' % (version if version else 'missing (older build)'))
 
     # 1. files, sizes, hashes (packed and unpacked)
     for entry in manifest.get('files', []):

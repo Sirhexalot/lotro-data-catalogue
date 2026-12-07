@@ -181,8 +181,13 @@ second source.
 
 | Value | Meaning |
 |---|---|
-| `schema: 1` | this data format |
-| `builder_schema: 3` | the builder revision that produced it |
+| `schema: 1` | the format of these data files |
+| `generator_version` | the release of the tool that wrote them (`llb.__version__`) |
+| `builder_schema: 3` | the revision of the builder logic that produced them |
+
+The three are deliberately separate: the format can stay at `schema: 1` while the
+tool moves on, and a builder revision says nothing about the format. The
+generator version is a statement, not a check — the validator only reports it.
 
 - Field and edge names are **stable within schema 1**. A removal or rename gets a
   new schema number and a note here.
