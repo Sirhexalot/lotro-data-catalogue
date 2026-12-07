@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-07",
- "generated_utc": "2026-12-07T19:02:03Z",
+ "generated_utc": "2026-12-07T20:45:39Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -91,10 +91,10 @@
   {
    "name": "catalogue.json.gz",
    "group": "quests",
-   "size": 1833010,
-   "sha256": "9cbd510b5964cef6084616c231324ce3f2b5678bae48eab424654b17aea29e3f",
-   "uncompressed_size": 23923879,
-   "uncompressed_sha256": "6ec99206e73a4b865b6484316c98bb0eb1c62a6df72aff65fe37c9dd05ad4612"
+   "size": 1833439,
+   "sha256": "93317c67e757ff3565fe71748aa185b4be458cf1b66cf6dd388a9197c2cdffb8",
+   "uncompressed_size": 23929748,
+   "uncompressed_sha256": "3997f97eef026575f3166e765f9574660b6ef6424f8fcf4f664e1ba3550b8bb9"
   },
   {
    "name": "class-enums.json.gz",
@@ -123,10 +123,10 @@
   {
    "name": "containers.json.gz",
    "group": "containers",
-   "size": 6121957,
-   "sha256": "3caf76986ca66eea0ed757e4e01721dff53790b1ed92ac6d3000bee3d20b9e52",
-   "uncompressed_size": 114568496,
-   "uncompressed_sha256": "e71d5ae1e0407b0502b3a2beeb47dfa1f5bd46766f26c9c8e064c2a225133228"
+   "size": 6122040,
+   "sha256": "4ec4768f1ca0c866e9c3751bfe7cbea0f13a8da71934509b02722c7b534f236c",
+   "uncompressed_size": 114568643,
+   "uncompressed_sha256": "17beab44900b8600fd7f3acdcad7665d48ec6b1dbcbc02fb91d07316ac0bba90"
   },
   {
    "name": "disenchantments.json.gz",
@@ -139,26 +139,26 @@
   {
    "name": "edges-de.json.gz",
    "group": "quests",
-   "size": 447908,
-   "sha256": "a5a9d5ae91303e7107dbce9facdf420624be576c404682c01783de6518c1f45a",
-   "uncompressed_size": 13660745,
-   "uncompressed_sha256": "f3f26f0f6a84cb8b88aaa2189083dff239794aed764d157b200863e67326516e"
+   "size": 449641,
+   "sha256": "6547c726b3401d1bbc71ab186df11e2977b8d878db540a7dd80ebe794a42f348",
+   "uncompressed_size": 13720340,
+   "uncompressed_sha256": "052a8ed3c5c771aab5a9fe15b4454f0684468753fafe7214f37a5a7962092341"
   },
   {
    "name": "edges-en.json.gz",
    "group": "quests",
-   "size": 447907,
-   "sha256": "ba8918de3a95d36097f799abc46836b7d6836fc9954dbd5df109bde750e99258",
-   "uncompressed_size": 13660745,
-   "uncompressed_sha256": "27b941e833b68c5664467eee032020a91fd998b4b674722279d54b9fa025678d"
+   "size": 449640,
+   "sha256": "a36bc83a18ac775a195f09b0c60c5bcab195b9b05dd59c44dc52cb86fb9a39f2",
+   "uncompressed_size": 13720340,
+   "uncompressed_sha256": "7ef0084fd4f8e0bad9ac599fe43f8cc106c77c6325ce855eb75c7620facb0839"
   },
   {
    "name": "edges-fr.json.gz",
    "group": "quests",
-   "size": 447906,
-   "sha256": "97683ae2561d9fe5a70c6d2f1d9eaae28caec2135ba48781c9ba610c913f81dc",
-   "uncompressed_size": 13660745,
-   "uncompressed_sha256": "e8e349f5507bece10ed9c1f4d54ab93fe9afa08c22cd52c35a7a5b97f5ab699d"
+   "size": 449639,
+   "sha256": "6adf2a7e75c168f9f583412f1646cb79214a6eb3f3cbe2160efd400c361458c6",
+   "uncompressed_size": 13720340,
+   "uncompressed_sha256": "e5974cebab8aaa9bd8a24b87260b2c7010c74539fdeae75bdaf67f5f791b224e"
   },
   {
    "name": "effects.json.gz",
@@ -195,10 +195,10 @@
   {
    "name": "item-edges.json.gz",
    "group": "items",
-   "size": 919300,
-   "sha256": "ad4aef9570721fcb2773cf7008f71c5654f759e79a8d8a44de438c12bac47040",
-   "uncompressed_size": 32485066,
-   "uncompressed_sha256": "e9106390dc8ea5fe0ce014b63fd111293a8adbc575092626f3b9c4edd59b75d3"
+   "size": 919809,
+   "sha256": "82dcc63adba28891d0dc79a419a9197af8b24dcbbc626a4b3ff2a788220e48ef",
+   "uncompressed_size": 32502081,
+   "uncompressed_sha256": "e37fd29f43760fcfa0976384f645a0679a525effe23b062ac79f5b6f31942dd7"
   },
   {
    "name": "item-sets.json.gz",
@@ -219,10 +219,10 @@
   {
    "name": "item-variants-de.json.gz",
    "group": "items",
-   "size": 249121,
-   "sha256": "67bc4784d518257d3c04be7ebf76670e28cfd47199c567b66753db487f0c887e",
-   "uncompressed_size": 1036261,
-   "uncompressed_sha256": "b8abacdcd83348cafc7dc6d3deb3829c278710b17ce7bce19e4d7d73ff738906"
+   "size": 249151,
+   "sha256": "a810aea40214cae8697f4202da5cddbcbc2ed6b4f1b634043521ed576816dad6",
+   "uncompressed_size": 1036390,
+   "uncompressed_sha256": "41830aec54a1ee65a03dc27aa6552a2c9196a7393d5ee4d8e96077d6a99f9652"
   },
   {
    "name": "item-variants-en.json.gz",
@@ -243,10 +243,10 @@
   {
    "name": "items.json.gz",
    "group": "items",
-   "size": 7862425,
-   "sha256": "f9f85990f612dabdf4207520cea1f9c4eafc4ba7913d5b88941a5b7af106e13a",
-   "uncompressed_size": 84605030,
-   "uncompressed_sha256": "edbe21d98988b75fe2473d9c659434b85a4fa3d93a7df6516f2741c55d5ffbb8"
+   "size": 7869290,
+   "sha256": "cc252a5ef12d3f716b71331a824238d665e11ff974600a2f265990a2f90c96db",
+   "uncompressed_size": 84672237,
+   "uncompressed_sha256": "6277783c5230ab06f84673522255c41a52dbdc9bce039991e621f45041d8b0ad"
   },
   {
    "name": "landmarks.json.gz",
@@ -355,18 +355,18 @@
   {
    "name": "vendor-edges.json.gz",
    "group": "vendors",
-   "size": 622961,
-   "sha256": "348e89c25d0f0fd5a7a4a7d09a7f69530b5ac2efd35c1f9794f58ea6624d2cda",
-   "uncompressed_size": 25955812,
-   "uncompressed_sha256": "b269ebb2680f8b3957d7ef25f99761cd97d24e060c70c69db670e8d8eef0bb71"
+   "size": 623062,
+   "sha256": "b10c837887d41d51b9686ce5b872b83f672818fee7ff1d562114a86d2b4a072a",
+   "uncompressed_size": 25959756,
+   "uncompressed_sha256": "8f8b856042f265eaf7e6b92c9ef2d04e9700c4aabcdc62742e1e81ac7a6e375d"
   },
   {
    "name": "vendors.json.gz",
    "group": "vendors",
-   "size": 746466,
-   "sha256": "72b2c2c014ab82c20d61caa2be5bb4b615b5d3f6cdf4915dd74a39850c294a02",
-   "uncompressed_size": 7234917,
-   "uncompressed_sha256": "e1a411dfbd9af9f9153cb17bed22a6e53570576b83a749bb0f280836aee8c7f9"
+   "size": 745298,
+   "sha256": "ccd978f245944a822f1fb137cecde4eead5316fdbea1d18f7360f469a7736421",
+   "uncompressed_size": 7234916,
+   "uncompressed_sha256": "4e941afa67298ca532ebff620b47eac7e8cad7ad0e5b5932fe89e14d77599fc5"
   },
   {
    "name": "virtues.json.gz",
