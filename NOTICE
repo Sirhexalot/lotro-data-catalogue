@@ -1,0 +1,19 @@
+LOTRO catalogue data
+Copyright 2026 Adrian Schmolzi
+
+The structure of this repository - the field and edge format, the manifest, the
+validation script - is licensed under the Apache License, Version 2.0 (see
+LICENSE).
+
+Game content is not covered
+---------------------------
+
+Quest and deed texts, names and descriptions are game content. They belong to
+their respective rights holders (Standing Stone Games and the Tolkien rights
+holders). No licence in this repository covers them.
+
+The data was generated from the author's own game installation with
+lotro-dat-exporter (https://github.com/Sirhexalot/lotro-dat-exporter) and is
+published as a fan project in the same spirit as other community catalogues.
+
+If you redistribute these files, keep this notice with them.
