@@ -30,7 +30,8 @@ HERE = Path(__file__).resolve().parent
 VOCABULARY = {
     'prerequisite', 'reward', 'grants', 'ingredient', 'result', 'member_of',
     'sold_by', 'bartered_for', 'dropped_in', 'detects', 'located_in', 'part_of',
-    'same_as', 'requires_class', 'requires_level',
+    'same_as', 'requires_class', 'requires_level', 'requires', 'bestowed_by',
+    'follows',
 }
 EDGE_FILES = ('edges-de.json', 'edges-en.json', 'edges-fr.json',
               'item-edges.json', 'recipe-edges.json', 'vendor-edges.json',
@@ -159,6 +160,20 @@ def main() -> int:
     virtues = data('virtues.json')
     if virtues:
         known['virtue'] = {row['id'] for row in virtues.get('virtues') or []}
+    npcs = data('npcs.json')
+    if npcs:
+        known['npc'] = set((npcs.get('npcs') or {}).keys())
+    races = data('races.json')
+    if races:
+        known['race'] = set((races.get('races') or {}).keys())
+    professions = data('professions.json')
+    if professions:
+        known['profession'] = set((professions.get('professions') or {}).keys())
+    factions = data('factions.json')
+    if factions:
+        known['faction'] = set((factions.get('factions') or {}).keys())
+    # effects.json only covers the effects of sets and traits; a quest
+    # requirement may name another one, so effect targets stay external.
     titles = data('titles.json')
     if titles:
         known['title'] = set(titles.get('titles') or {})
