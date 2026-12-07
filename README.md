@@ -101,8 +101,12 @@ A missing field means "not stated", never "zero" or "no".
 
 ## Relations
 
-This is the part that a raw export does not give you. Relations are one flat
-list, one direction stored, the inverse left to the consumer.
+This is what the raw DAT export does not give you — it carries the client's
+property map instead. LOTRO Companion's XML *does* carry the same references, but
+embeds them per object: a quest holds its bestower, its maps and its rewards as
+child elements. Here they are one flat list, one direction stored, the inverse
+left to the consumer — about 70,000 rows per language, spanning quests and deeds
+in one shape.
 
 ```jsonc
 { "from": {"type": "quest", "id": "70000003"},
