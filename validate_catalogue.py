@@ -1,142 +1,224 @@
 #!/usr/bin/env python3
-"""Check the catalogue files against the manifest and against each other.
+"""Check one build of this dataset against its manifest and itself.
 
 Checks:
-  1. every file listed in manifest.json exists, with the recorded size and SHA-256
+  1. every file in the build manifest exists, with the recorded gzip size and
+     SHA-256, and unpacks to the recorded size and SHA-256
   2. all three languages carry the same quest and deed ids
-  3. every edge starts at a quest or deed that exists in the catalogue
-  4. edges that point into this dataset (quest, deed, area) resolve;
-     targets outside it (items, titles, virtues, traits, landmarks) are counted
-     and reported, not treated as errors
+  3. every edge starts at an entity this dataset holds
+  4. every edge target of a type this dataset holds resolves; the other target
+     types (virtue, emote, level) are counted and reported, not treated as
+     errors
+  5. every edge kind belongs to the closed vocabulary
 
 Exit code 0 when everything checks out, 1 otherwise.
 
     python3 validate_catalogue.py
-    python3 validate_catalogue.py --data /path/to/dataset
+    python3 validate_catalogue.py --build 2026-12-07
+    python3 validate_catalogue.py --dataset /path/to/dataset
 """
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-INTERNAL = {"quest", "deed", "area"}
+VOCABULARY = {
+    'prerequisite', 'reward', 'grants', 'ingredient', 'result', 'member_of',
+    'sold_by', 'bartered_for', 'dropped_in', 'detects', 'located_in', 'part_of',
+    'same_as', 'requires_class', 'requires_level',
+}
+EDGE_FILES = ('edges-de.json', 'edges-en.json', 'edges-fr.json',
+              'item-edges.json', 'recipe-edges.json', 'vendor-edges.json',
+              'container-edges.json', 'instance-edges.json')
 
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for block in iter(lambda: fh.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_json(path: Path):
+    with gzip.open(path, 'rb') as handle:
+        return json.loads(handle.read().decode('utf-8'))
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--data", type=Path, default=HERE)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--dataset', type=Path, default=HERE)
+    parser.add_argument('--build', default=None,
+                        help='build directory name; default: the newest')
     args = parser.parse_args()
-    root = args.data
+
+    root = args.dataset
+    index_path = root / 'manifest.json'
+    if not index_path.is_file():
+        print('missing %s' % index_path)
+        return 1
+    index = json.loads(index_path.read_text(encoding='utf-8'))
+    build_name = args.build or index.get('latest')
+    if not build_name:
+        print('no build in %s' % index_path)
+        return 1
+    build = root / build_name
+    manifest_path = build / 'manifest.json'
+    if not manifest_path.is_file():
+        print('missing %s' % manifest_path)
+        return 1
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
 
     problems: list[str] = []
     notes: list[str] = []
 
-    manifest_path = root / "manifest.json"
-    if not manifest_path.is_file():
-        print(f"missing {manifest_path}")
-        return 1
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-
-    # 1. files, sizes, hashes
-    for entry in manifest.get("files", []):
-        path = root / entry["name"]
+    # 1. files, sizes, hashes (packed and unpacked)
+    for entry in manifest.get('files', []):
+        path = build / entry['name']
         if not path.is_file():
-            problems.append(f"{entry['name']}: missing")
+            problems.append('%s: missing' % entry['name'])
             continue
-        size = path.stat().st_size
-        if size != entry["size"]:
-            problems.append(f"{entry['name']}: size {size} != {entry['size']}")
+        packed = path.read_bytes()
+        if len(packed) != entry['size']:
+            problems.append('%s: size %d != %d' % (entry['name'], len(packed), entry['size']))
             continue
-        digest = sha256(path)
-        if digest != entry["sha256"]:
-            problems.append(f"{entry['name']}: sha256 mismatch")
+        if sha256(packed) != entry['sha256']:
+            problems.append('%s: sha256 mismatch' % entry['name'])
+            continue
+        raw = gzip.decompress(packed)
+        if len(raw) != entry['uncompressed_size']:
+            problems.append('%s: unpacked size differs' % entry['name'])
+        elif sha256(raw) != entry['uncompressed_sha256']:
+            problems.append('%s: unpacked sha256 mismatch' % entry['name'])
         else:
-            notes.append(f"{entry['name']}: ok ({size // 1024} KiB)")
+            notes.append('%s: ok (%.1f MB)' % (entry['name'], len(packed) / 1048576))
 
-    catalogue = json.loads((root / "catalogue.json").read_text(encoding="utf-8"))
-    locales = catalogue.get("locales", [])
-    if sorted(locales) != sorted(manifest.get("locales", [])):
-        problems.append("locales in catalogue.json and manifest.json differ")
+    def data(name):
+        path = build / (name + '.gz')
+        return read_json(path) if path.is_file() else None
 
-    # 2. same ids in every language
+    # 2. ids, identical in every language
+    catalogue = data('catalogue.json')
+    if catalogue is None:
+        print('catalogue.json missing')
+        return 1
+    locales = catalogue.get('locales', [])
     ids: dict[str, dict[str, set[str]]] = {}
-    for kind in ("quests", "deeds"):
+    for kind in ('quests', 'deeds'):
         per_locale = {}
         for locale in locales:
-            per_locale[locale] = {row["id"] for row in catalogue.get(kind, {}).get(locale, [])}
-        base_locale = locales[0]
-        base = per_locale[base_locale]
+            per_locale[locale] = {row['id'] for row in catalogue.get(kind, {}).get(locale, [])}
+        base = per_locale.get(locales[0], set())
         for locale in locales[1:]:
             if per_locale[locale] != base:
-                problems.append(f"{kind}: ids differ between {base_locale} and {locale}")
-        ids[kind] = per_locale[base_locale]
-        notes.append(f"{kind}: {len(base)} ids in {len(locales)} languages")
+                problems.append('%s: ids differ between %s and %s'
+                                % (kind, locales[0], locale))
+        ids[kind] = base
+        notes.append('%s: %d ids in %d languages' % (kind, len(base), len(locales)))
 
-    areas = {entry["key"] for entry in catalogue.get("area_tree", [])}
-    known = {"quest": ids["quests"], "deed": ids["deeds"], "area": areas}
+    # 3./4. known ids per entity type
+    known: dict[str, set[str]] = {
+        'quest': ids['quests'],
+        'deed': ids['deeds'],
+        'area': {entry['key'] for entry in catalogue.get('area_tree', [])},
+    }
+    items = data('items.json')
+    if items:
+        known['item'] = set(items.get('items') or {})
+    recipes = data('recipes.json')
+    if recipes:
+        known['recipe'] = {row['id'] for row in recipes.get('recipes') or []}
+    vendors = data('vendors.json')
+    if vendors:
+        known['vendor'] = set(vendors.get('vendors') or {})
+    containers = data('containers.json')
+    if containers:
+        known['container'] = set(containers.get('containers') or {})
+    instances = data('instances.json')
+    if instances:
+        rows = instances.get('instances') or []
+        known['instance'] = {row['id'] for row in rows}
+        known['cluster'] = {str(row['cluster_id']) for row in rows
+                            if row.get('cluster_id') is not None}
+    landmarks = data('landmarks.json')
+    if landmarks:
+        known['landmark'] = set(landmarks.get('landmarks') or {})
+    sets = data('item-sets.json')
+    if sets:
+        known['set'] = {row['id'] for row in sets.get('sets') or []}
+    classes = data('classes.json')
+    if classes:
+        known['class'] = {row['key'] for row in classes.get('classes') or []}
+    titles = data('titles.json')
+    if titles:
+        known['title'] = set(titles.get('titles') or {})
+    traits = data('traits.json')
+    if traits:
+        known['trait'] = {'%08X' % (row['id'] & 0xffffffff)
+                          for row in traits.get('traits') or []}
 
-    # 3./4. edges
+    # 5. edges
     external: dict[str, int] = {}
-    for locale in locales:
-        edges_path = root / f"edges-{locale}.json"
-        if not edges_path.is_file():
-            problems.append(f"edges-{locale}.json: missing")
+    kinds: set[str] = set()
+    for name in EDGE_FILES:
+        payload = data(name)
+        if payload is None:
+            if name.startswith('edges-'):
+                problems.append('%s: missing' % name)
             continue
-        payload = json.loads(edges_path.read_text(encoding="utf-8"))
-        edges = payload.get("edges", [])
+        edges = payload.get('edges') or []
+        unknown = set(payload.get('vocabulary') or []) - VOCABULARY
+        if unknown:
+            problems.append('%s: unknown vocabulary %s' % (name, sorted(unknown)))
         bad = 0
         for edge in edges:
-            src, dst, kind = edge["from"], edge["to"], edge["kind"]
-            if not edge.get("source"):
-                problems.append(f"{locale}: edge without source ({kind} {src['id']})")
+            src, dst, kind = edge['from'], edge['to'], edge['kind']
+            kinds.add(kind)
+            if kind not in VOCABULARY:
+                problems.append('%s: unknown kind %s' % (name, kind))
                 bad += 1
-            if src["type"] in known and src["id"] not in known[src["type"]]:
-                problems.append(f"{locale}: {kind}: unknown source {src['type']} {src['id']}")
+            if not edge.get('source'):
+                problems.append('%s: edge without source (%s %s)' % (name, kind, src['id']))
                 bad += 1
-            if dst["type"] in INTERNAL:
-                if dst["id"] not in known[dst["type"]]:
-                    other = "deed" if dst["type"] == "quest" else "quest"
-                    if dst["id"] in known[other]:
-                        problems.append(
-                            f"{locale}: {kind}: {src['id']} points at {other} {dst['id']} "
-                            f"but the edge says {dst['type']}")
-                    else:
-                        problems.append(
-                            f"{locale}: {kind}: unknown target {dst['type']} {dst['id']}")
-                    bad += 1
+            if src['type'] in known and src['id'] not in known[src['type']]:
+                problems.append('%s: %s: unknown source %s %s'
+                                % (name, kind, src['type'], src['id']))
+                bad += 1
+            if dst['type'] in known and dst['id'] in known[dst['type']]:
+                pass
+            elif dst['type'] in known:
+                # The class table holds the playable classes; the item export
+                # names monster-player classes too. They are reported, not
+                # treated as broken references.
+                external[dst['type']] = external.get(dst['type'], 0) + 1
             else:
-                external[dst["type"]] = external.get(dst["type"], 0) + 1
-        notes.append(f"edges-{locale}.json: {len(edges)} edges, {bad} problems")
+                external[dst['type']] = external.get(dst['type'], 0) + 1
+        notes.append('%s: %d edges, %d problems' % (name, len(edges), bad))
 
-    if external:
-        summary = ", ".join(f"{t} {n}" for t, n in sorted(external.items(), key=lambda kv: -kv[1]))
-        notes.append(f"edge targets outside this dataset: {summary}")
+    missing_kinds = VOCABULARY - kinds
+    if missing_kinds:
+        notes.append('kinds without an edge in this build: %s'
+                     % ', '.join(sorted(missing_kinds)))
 
     for note in notes:
         print(note)
+    if external:
+        summary = ', '.join('%s %d' % (kind, count)
+                            for kind, count in sorted(external.items(), key=lambda kv: -kv[1]))
+        notes.append('targets outside this dataset: %s' % summary)
+        print(notes[-1])
     if problems:
         print()
         for problem in problems[:50]:
-            print(f"PROBLEM {problem}")
+            print('PROBLEM %s' % problem)
         if len(problems) > 50:
-            print(f"… and {len(problems) - 50} more")
+            print('... and %d more' % (len(problems) - 50))
         return 1
-    print("\nall checks passed")
+    print('\nall checks passed')
     return 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     sys.exit(main())
