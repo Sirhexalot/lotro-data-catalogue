@@ -7,7 +7,7 @@
     "de",
     "fr"
   ],
-  "generated_utc": "2026-12-07T07:42:16Z",
+  "generated_utc": "2026-12-07T07:53:20Z",
   "counts": {
     "en": {
       "quests": 15118,
@@ -116,9 +116,9 @@
     }
   },
   "edges": {
-    "en": 70261,
-    "de": 70261,
-    "fr": 70261
+    "en": 70256,
+    "de": 70256,
+    "fr": 70256
   },
   "files": [
     {
@@ -143,18 +143,18 @@
     },
     {
       "name": "edges-en.json",
-      "size": 10595301,
-      "sha256": "b6639b27f8d60893c76a4be8f25584f19fd34dca1a4177af2f514003667eca6a"
+      "size": 10594393,
+      "sha256": "67a92d600a7e7f308deb98c8f27a2da65eca3df66337586d94308222e4acdeef"
     },
     {
       "name": "edges-de.json",
-      "size": 10595301,
-      "sha256": "c68996453b3c6882375cf9353871171ead9ff802b3f7d6666e1315f1eb671cf0"
+      "size": 10594393,
+      "sha256": "7bd9edb5d57c09ffec723acc9588cafe4274514768b1fada9dd2bf667ca0851a"
     },
     {
       "name": "edges-fr.json",
-      "size": 10595301,
-      "sha256": "47e3e7106b4e5941adbe62775886a2f0827978d2fd8bd7d8d0c8c4ae7f0d4273"
+      "size": 10594393,
+      "sha256": "d58324b5afa35c856eb6065b216d6eb0500a9814e07e435e27289c345b2c91b6"
     }
   ]
 }

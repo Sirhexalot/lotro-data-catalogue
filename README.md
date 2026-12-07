@@ -21,9 +21,9 @@ from the client's own files. The website that consumes it is
 | `catalogue-details-en.json` | 34 MB | descriptions, steps and objectives, English |
 | `catalogue-details-de.json` | 36 MB | idem, German |
 | `catalogue-details-fr.json` | 36 MB | idem, French |
-| `edges-en.json` | 9.4 MB | typed relations, English names |
-| `edges-de.json` | 9.4 MB | idem, German |
-| `edges-fr.json` | 9.4 MB | idem, French |
+| `edges-en.json` | 10 MB | typed relations, English names |
+| `edges-de.json` | 10 MB | idem, German |
+| `edges-fr.json` | 10 MB | idem, French |
 | `manifest.json` | small | schema versions, counts, sizes, SHA-256 per file |
 | `validate_catalogue.py` | small | checks the files against the manifest and each other |
 
@@ -92,7 +92,7 @@ written.
 | Kind | From → to | Meaning |
 |---|---|---|
 | `prerequisite` | quest/deed → quest/deed | needs the target first |
-| `reward` | quest/deed → item, title, virtue, trait | grants the target |
+| `reward` | quest/deed → item | the entry gives that item |
 | `grants` | quest/deed → title, virtue, trait, emote | grants it without being a reward item |
 | `located_in` | quest/deed → area, region | belongs to that area; `attributes.level` says which level of the tree |
 | `detects` | quest/deed → landmark | the entry detects that landmark |
@@ -100,7 +100,7 @@ written.
 | `result` | recipe → item | the target is produced |
 | `member_of` | item → set | the target is a set |
 | `sold_by` | item → vendor | the target sells it |
-| `bartered_for` | item → item/vendor | exchange, with costs |
+| `bartered_for` | item → vendor | the vendor hands it out for barter |
 | `dropped_in` | item → instance/chest | loot with tier, class and chance |
 | `part_of` | instance → cluster, area | structural grouping |
 | `same_as` | any → any | duplicate or variant |
@@ -108,9 +108,9 @@ written.
 | `requires_level` | any → level | restricted to a level |
 
 Used today by this dataset: `located_in` (33,196), `reward` (23,201),
-`prerequisite` (7,984), `grants` (3,450), `detects` (2,430) — about 70,000 edges
-per language. The remaining kinds belong to items, recipes and vendors and
-arrive with those tables.
+`prerequisite` (7,979), `grants` (3,450), `detects` (2,430) — 70,256 edges per
+language. The remaining kinds belong to items, recipes and vendors and arrive
+with those tables.
 
 ### Stored or derived
 
@@ -121,8 +121,13 @@ arrive with those tables.
 | `located_in` | the map path assigned during the build |
 | `detects` | the landmark reference in the source record |
 
-A `prerequisite` is a source fact. `located_in` is computed: the path assignment
-is the build's decision and is reproducible, not an independent record.
+A `prerequisite` is a source fact. Its target type is not guessed: quests and
+deeds share one id space, so the target's record decides whether the edge says
+`quest` or `deed`. A requirement that points at an id the catalogue does not
+hold (5 quests ask for `70000D8B`) is not written as an edge; the target id is
+listed in the file's `unresolved` array instead. `located_in` is computed: the
+path assignment is the build's decision and is reproducible, not an independent
+record.
 
 ### What an edge does not say
 
