@@ -46,6 +46,8 @@ fetch only what it needs:
 | `landmarks` | `landmarks.json` | 0.2 MB |
 | `classes` | `classes.json`, `class-enums.json`, `skills.json`, `effects.json`, `traits.json`, `trait-trees.json` | 1.4 MB |
 | `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json` | 1.9 MB |
+| `mounts` | `mounts.json` | 0.04 MB |
+| `tasks` | `tasks.json` | 0.2 MB |
 
 Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 
@@ -67,6 +69,8 @@ Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 | skill | 13,620 |
 | title | 3,146 |
 | virtue | 20 |
+| mount | 335 (293 in the collection) |
+| task | 551 |
 
 Hidden quests and deeds (test and developer content) stay in the data and are
 **flagged**, not dropped, so a consumer can decide. See `hidden` /
@@ -96,6 +100,28 @@ Hidden quests and deeds (test and developer content) stay in the data and are
 `id`, `name`, `level`, `path`, `lotro_points`, `reputation`, `monster_play`,
 `fellowship`, `replaced_by` (older duplicate id), `repeatable`, `hidden`,
 `hidden_reason`.
+
+### Mount fields
+
+`id`, `name`, `description`, `source` (the collection's own sentence on where
+the mount comes from), `hidden` (not listed in the Mounts collection), `store`
+(sold in the LOTRO Store), `icon`, `variants`.
+
+A mount is one collectible, not one record: a mount for both rider sizes has two
+client skills, listed under `variants` with their own `id`, `size` (`horse`,
+`pony` or absent when the name states none), `name`, `description`, `model` and
+`icon`. The entry's `name` is the tall-rider variant's. War-steed skills are not
+collectible mounts and are not in this file.
+
+### Task fields
+
+`id`, `name`, `description`, `level`, `hand_in` (item id, name, number),
+`faction` (id, name, reputation tier), `max_times` (`-1` = no limit) and
+`objectives` (the board's texts: progress, billboard, role success and failure).
+
+A task is a quest record with the client's task category; its quest is in
+`catalogue.json` as well. The German game word is "Auftrag", an ordinary quest
+is an "Aufgabe".
 
 Fields are **sparse by design**: a record carries only what the source evidences.
 A missing field means "not stated", never "zero" or "no".

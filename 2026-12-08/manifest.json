@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-08",
- "generated_utc": "2026-12-08T18:31:08Z",
+ "generated_utc": "2026-12-08T20:30:03Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -61,6 +61,12 @@
    "titles.json.gz",
    "travel.json.gz",
    "virtues.json.gz"
+  ],
+  "mounts": [
+   "mounts.json.gz"
+  ],
+  "tasks": [
+   "tasks.json.gz"
   ]
  },
  "files": [
@@ -265,6 +271,14 @@
    "uncompressed_sha256": "89fe08af6ac9f5a3b3d3491c282fe05ef71da90bd064a54472d52cb8551d3c83"
   },
   {
+   "name": "mounts.json.gz",
+   "group": "mounts",
+   "size": 41908,
+   "sha256": "e67a17d73afe32523a4b12626352ea48bb9a226cb2b5eca17cc29e1445152ed2",
+   "uncompressed_size": 332657,
+   "uncompressed_sha256": "a996fbd54f935935f0948bcac7218f8007dd0c8119b7a288df7fa4617978d86f"
+  },
+  {
    "name": "npcs.json.gz",
    "group": "quests",
    "size": 94229,
@@ -319,6 +333,14 @@
    "sha256": "7e60cc6d29f59f47e1f5d05c3633efc12059f9affa6e74a56fa0f2ff03027d8c",
    "uncompressed_size": 1366042,
    "uncompressed_sha256": "c2b28c5aec52c5ba5ce24d88481aa2fbc2987b253811bde6571aef76d0d36d9a"
+  },
+  {
+   "name": "tasks.json.gz",
+   "group": "tasks",
+   "size": 221372,
+   "sha256": "1133c3fe66a18d9bb8df52da2f97bbd86ac3c7755f3bea5c24a7ccd410713f3a",
+   "uncompressed_size": 2325998,
+   "uncompressed_sha256": "29cafae8bfed4caac5d0e6af883b91cba13ec247c79d1fc26d2d5eab1f969d44"
   },
   {
    "name": "titles.json.gz",
