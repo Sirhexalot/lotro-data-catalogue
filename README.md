@@ -48,6 +48,8 @@ fetch only what it needs:
 | `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json` | 1.9 MB |
 | `mounts` | `mounts.json` | 0.04 MB |
 | `tasks` | `tasks.json` | 0.2 MB |
+| `baubles` | `baubles.json` | 0.03 MB |
+| `collections` | `collections.json` | 0.02 MB |
 
 Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 
@@ -71,6 +73,8 @@ Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 | virtue | 20 |
 | mount | 335 (293 in the collection) |
 | task | 551 |
+| bauble | 98 |
+| collection | 29 (22 mount sets, 7 pet sets) |
 
 Hidden quests and deeds (test and developer content) stay in the data and are
 **flagged**, not dropped, so a consumer can decide. See `hidden` /
@@ -122,6 +126,25 @@ collectible mounts and are not in this file.
 A task is a quest record with the client's task category; its quest is in
 `catalogue.json` as well. The German game word is "Auftrag", an ordinary quest
 is an "Aufgabe".
+
+### Bauble fields
+
+`id`, `name`, `description`, `source` (left out where it only repeats the
+description), `hidden`, `store`, `icon`.
+
+A bauble is one record, without the mount's size pair. The panel membership
+comes from the client's bauble directory; two category-166 placeholder skills
+are not listed and are not part of this file.
+
+### Collection fields
+
+`id`, `name`, `tab` (`mounts` or `pets`), `pieces` (mount or pet skill ids,
+joining the mount catalogue's variant ids), `titles` (the rendered reward
+title, absent when the set grants none) and `races` (the race keys the set is
+restricted to, absent when it is not).
+
+The client files the two rider sizes as two sets with the same name, once for
+hobbit/dwarf and once for man/elf/beorning/high-elf.
 
 Fields are **sparse by design**: a record carries only what the source evidences.
 A missing field means "not stated", never "zero" or "no".
