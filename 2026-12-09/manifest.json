@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-09",
- "generated_utc": "2026-12-09T20:59:44Z",
+ "generated_utc": "2026-12-09T21:25:15Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -96,26 +96,26 @@
   {
    "name": "catalogue-details-en.json.gz",
    "group": "quests",
-   "size": 4639750,
-   "sha256": "a333792d0876f577da6ce9b54a8c24e346c2fa25353ac002a6bc63ed889067db",
-   "uncompressed_size": 35966509,
-   "uncompressed_sha256": "5cf132ae7b44c043461b4bbf32890b30f1a45ba09aff5d518ee2b8b56e796a9b"
+   "size": 4639767,
+   "sha256": "e7d90bcd0a57f0668f8f1c7943755dd48ea706aa8b5a64c01d041064aa8b7b6e",
+   "uncompressed_size": 35966584,
+   "uncompressed_sha256": "30382a7b59e091a6a8887b36701b477e4641d6993da9a66dd032721a117f3b49"
   },
   {
    "name": "catalogue-details-fr.json.gz",
    "group": "quests",
-   "size": 4983568,
-   "sha256": "6b4372782f49cd5a4660ce69872770820f057b567a33353110738f5f4a0f7176",
-   "uncompressed_size": 37647803,
-   "uncompressed_sha256": "66c1abb5db7170dd9b4c8e5a69d5068f3a5f73a81b22358b287e254a4d096831"
+   "size": 4983586,
+   "sha256": "5619ee41d57840850d4f928c369d99782b7ff79bd1e676558a7ef48cdf3195d6",
+   "uncompressed_size": 37647878,
+   "uncompressed_sha256": "f68aa85295927121c30d033a10dbe8c9bb013d19aa08b98f55884265ba43ef07"
   },
   {
    "name": "catalogue.json.gz",
    "group": "quests",
-   "size": 1863377,
-   "sha256": "94fe3d29c108ba6b2cfa4e9b0fa3902bb7010c646a677a366a0a024e7dcbeaf6",
+   "size": 1863370,
+   "sha256": "fca37b9e12df5a80b6ef0ab1c594eb61d942ec5d5570015593ac62a14ef3e389",
    "uncompressed_size": 24260665,
-   "uncompressed_sha256": "091743d4aeab0a9ecb8c91dd36d8a15c74d461561f5324882eb9102d9cf16f69"
+   "uncompressed_sha256": "f2318bc55b56e6535bf0f9c2e3c1231fd84241866c6e9fa4bc21a4e0e503043a"
   },
   {
    "name": "class-enums.json.gz",
@@ -176,18 +176,18 @@
   {
    "name": "edges-en.json.gz",
    "group": "quests",
-   "size": 455511,
-   "sha256": "fcb0cf4c0502569979656b1519205dbaf718a22df259c8bfee67b90319b281e0",
-   "uncompressed_size": 13885500,
-   "uncompressed_sha256": "05d2f48678051eb69f97a953fd2f445dd3b622f7cc2e1affb74d9f609426072d"
+   "size": 455522,
+   "sha256": "86433caa472c175745ac266445f69837c25dc424f8db3b1b2196ae2a0e2cca64",
+   "uncompressed_size": 13885625,
+   "uncompressed_sha256": "555017f767728b8e70579655c486ae3cf100b98773f690f44ad9926d558ccd09"
   },
   {
    "name": "edges-fr.json.gz",
    "group": "quests",
-   "size": 455511,
-   "sha256": "d250d1a3de1b60f0fdfd7fe574600882fb4c7c5001687708aa3e3ab567c42184",
-   "uncompressed_size": 13885500,
-   "uncompressed_sha256": "1b1e120b871112b1a07c85cd3c3eb5044bbb339e756bcb6430cd5bebc216aa77"
+   "size": 455521,
+   "sha256": "5578673ba30c7181c64314a46ec2e687db0fcd6096bcbdaa79879061e0743449",
+   "uncompressed_size": 13885625,
+   "uncompressed_sha256": "179bc2bc06b08161645bd00fee489ff0596c7b875a6195fc5f2e4c5ca7dc26bf"
   },
   {
    "name": "effects.json.gz",
@@ -312,10 +312,10 @@
   {
    "name": "npcs.json.gz",
    "group": "quests",
-   "size": 1635575,
-   "sha256": "7cab84a06fb795d5c18c2e70591cf0a418123dc47399fd2f74b4e4bb3a0e068c",
-   "uncompressed_size": 12577430,
-   "uncompressed_sha256": "3f36874b323c19a83cdc2b128b185c7e23fdd4b10cebb51e5ee89737dcee9c4d"
+   "size": 1636467,
+   "sha256": "c5aa3825b7a75f32f83cb62abc9b50bdca99f35928850e4602cdd0e6b55794cb",
+   "uncompressed_size": 12584662,
+   "uncompressed_sha256": "f8aa5f1e717f11bde9862e67688bc4f0add9a80ae69081f5b883c9a573af2270"
   },
   {
    "name": "professions.json.gz",
@@ -416,10 +416,10 @@
   {
    "name": "vendors.json.gz",
    "group": "vendors",
-   "size": 750608,
-   "sha256": "9cd60d86f8e981daf7eb594d939952e7527f1529299d3bb0170653e5a04141a4",
+   "size": 750216,
+   "sha256": "ed378c899ed450afc404882cef296d1fdd1206f95bdbb313c2194d270aaad0d4",
    "uncompressed_size": 7270639,
-   "uncompressed_sha256": "69c150685495279bf81e6fb4d2d3be804d55dad93334eb3da471466140f815b6"
+   "uncompressed_sha256": "fa001d473b580cefbe58bb0e66b50e401b8dd2da6c355b300f79d1fed9478e41"
   },
   {
    "name": "virtues.json.gz",
