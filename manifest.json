@@ -2,7 +2,6 @@
  "schema": 1,
  "kind": "catalogue-dataset",
  "builds": [
-  "2026-12-08",
   "2026-12-09"
  ],
  "latest": "2026-12-09"
