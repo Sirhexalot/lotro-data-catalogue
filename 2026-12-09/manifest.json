@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-09",
- "generated_utc": "2026-12-09T21:25:15Z",
+ "generated_utc": "2026-12-11T09:37:57Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -74,9 +74,26 @@
   ],
   "collections": [
    "collections.json.gz"
+  ],
+  "other": [
+   "allegiances.json.gz",
+   "cosmetic-pets.json.gz",
+   "dungeons.json.gz",
+   "emotes.json.gz",
+   "hobbies.json.gz",
+   "housing.json.gz",
+   "reputation-modifiers.json.gz"
   ]
  },
  "files": [
+  {
+   "name": "allegiances.json.gz",
+   "group": "other",
+   "size": 6582,
+   "sha256": "99f7fa4566a5636e91ae1c4186d6f56711a9c67a81e0aed39ad3423abd20e3d1",
+   "uncompressed_size": 29088,
+   "uncompressed_sha256": "336771476c8b567cbaebeb3ccf1d60972706f5422d8709dadb4a6ea398a8b4d0"
+  },
   {
    "name": "baubles.json.gz",
    "group": "baubles",
@@ -88,34 +105,34 @@
   {
    "name": "catalogue-details-de.json.gz",
    "group": "quests",
-   "size": 5073972,
-   "sha256": "fe5c1be47071bde39f2c625bb1be45e8f5d28ca297e3a5748c1472af9ee0fdb7",
-   "uncompressed_size": 37565107,
-   "uncompressed_sha256": "2235d391b246ebd46897859b07f5375dab3d13c02d06ad56efe4673858f0dc28"
+   "size": 5123545,
+   "sha256": "4752f4a4f8bd97d3faf0a9831deee754214ed176abe33f391e5279e42b8aadc2",
+   "uncompressed_size": 37779870,
+   "uncompressed_sha256": "f2d942cc57689459f1eb079e31b4a14dbd75cc5f40971a277b62fbe26aa34647"
   },
   {
    "name": "catalogue-details-en.json.gz",
    "group": "quests",
-   "size": 4639767,
-   "sha256": "e7d90bcd0a57f0668f8f1c7943755dd48ea706aa8b5a64c01d041064aa8b7b6e",
-   "uncompressed_size": 35966584,
-   "uncompressed_sha256": "30382a7b59e091a6a8887b36701b477e4641d6993da9a66dd032721a117f3b49"
+   "size": 4687061,
+   "sha256": "ae1772023c4c57ffde20afd182a0e8d60d5269011226704d9177580371d6d16b",
+   "uncompressed_size": 36181347,
+   "uncompressed_sha256": "91d6d5c49fe26830de76e5cf279e4a4e996d46def05939842deddb9404be40dd"
   },
   {
    "name": "catalogue-details-fr.json.gz",
    "group": "quests",
-   "size": 4983586,
-   "sha256": "5619ee41d57840850d4f928c369d99782b7ff79bd1e676558a7ef48cdf3195d6",
-   "uncompressed_size": 37647878,
-   "uncompressed_sha256": "f68aa85295927121c30d033a10dbe8c9bb013d19aa08b98f55884265ba43ef07"
+   "size": 5032452,
+   "sha256": "d195a0d38149ed9b3f820a79cc1cfd401b42736b836cd48dd7e5106e0ae3c551",
+   "uncompressed_size": 37862641,
+   "uncompressed_sha256": "385187415b2a05e3c4d68adfd3ed07b84a7b04a581e7f2c8c958deabef5bf08c"
   },
   {
    "name": "catalogue.json.gz",
    "group": "quests",
-   "size": 1863370,
-   "sha256": "fca37b9e12df5a80b6ef0ab1c594eb61d942ec5d5570015593ac62a14ef3e389",
-   "uncompressed_size": 24260665,
-   "uncompressed_sha256": "f2318bc55b56e6535bf0f9c2e3c1231fd84241866c6e9fa4bc21a4e0e503043a"
+   "size": 1864455,
+   "sha256": "13a2adbf6000ac3684657463844125f287941919a4b1a0eb9b87ea1e641e0dea",
+   "uncompressed_size": 24270046,
+   "uncompressed_sha256": "e2db226ba8b027572e7f6b6f0b9b82fdce2353bcaaffb7c1b79530f0accf02fb"
   },
   {
    "name": "class-enums.json.gz",
@@ -144,10 +161,10 @@
   {
    "name": "container-edges.json.gz",
    "group": "containers",
-   "size": 5034687,
-   "sha256": "b36cde537dc662b0190a55893ea0d52ce75bfa67d34e191ffe579ecfe7bde3e3",
-   "uncompressed_size": 212946741,
-   "uncompressed_sha256": "8cb0962356fd82ea954fe2d132530a6b1cf3190d1c2263668bd5a78502284812"
+   "size": 5034697,
+   "sha256": "ab999d75e8161bd2c730a05abad28c6b8b071361bd37733976f920da5584fcb9",
+   "uncompressed_size": 212946760,
+   "uncompressed_sha256": "736211091b5c23b6970768e3c76865bcbdd648330f894fa55566ffc83783d4d5"
   },
   {
    "name": "containers.json.gz",
@@ -158,6 +175,14 @@
    "uncompressed_sha256": "7a15fdf671abce5ccd97d98f6eca76d34fac017d681c655c8fa64bb0255a422c"
   },
   {
+   "name": "cosmetic-pets.json.gz",
+   "group": "other",
+   "size": 80100,
+   "sha256": "f6f6019bb6366f040625245f6d921b78eac1ceeb1ae81bac3c2b00d0a0a126c2",
+   "uncompressed_size": 799146,
+   "uncompressed_sha256": "d09adb2445eecbb3050f24cd8d9dd95295893e1817aac9a1e132eaba3f5b6194"
+  },
+  {
    "name": "disenchantments.json.gz",
    "group": "world",
    "size": 698798,
@@ -166,36 +191,52 @@
    "uncompressed_sha256": "94c4f884ccf0ac072c4d840175888537ff2eb351931ad4f6a8f112844711c1d8"
   },
   {
+   "name": "dungeons.json.gz",
+   "group": "other",
+   "size": 47591,
+   "sha256": "d6d787e92daf8bd7a3fc73e47f00c79d3639ab938ac22c4ecce2cc239049b39b",
+   "uncompressed_size": 302241,
+   "uncompressed_sha256": "6da0c4dc09477864065bafb6b7a01690ab23f45d39d3f8ef3273ff07d1167fd6"
+  },
+  {
    "name": "edges-de.json.gz",
    "group": "quests",
-   "size": 455522,
-   "sha256": "2960b32b80bf61ea7355c8dd066c1ed3f6702bee0ef21495b1775bdb12860087",
-   "uncompressed_size": 13885625,
-   "uncompressed_sha256": "85301f415c18e1efa8ac902b74da9ca9a1f34acd7a5a7734f61913d7474b2d0e"
+   "size": 520136,
+   "sha256": "803c8c2b04a050d2c0c0ba112d0c1498639b160fbe378a83ff1c0f4f36de29c1",
+   "uncompressed_size": 15705996,
+   "uncompressed_sha256": "7b59b0f59652dfdcf71695ea05c1a215bad5a7813a6b455c926735f13551474a"
   },
   {
    "name": "edges-en.json.gz",
    "group": "quests",
-   "size": 455522,
-   "sha256": "86433caa472c175745ac266445f69837c25dc424f8db3b1b2196ae2a0e2cca64",
-   "uncompressed_size": 13885625,
-   "uncompressed_sha256": "555017f767728b8e70579655c486ae3cf100b98773f690f44ad9926d558ccd09"
+   "size": 520136,
+   "sha256": "8165d84a750313a2671c0a2d1b418e27184ba995c5ef8be732a80940820df211",
+   "uncompressed_size": 15705996,
+   "uncompressed_sha256": "d84cf715b94fe412fd18c8c1f30b1411d872aef696469d7088108b91ee87f99b"
   },
   {
    "name": "edges-fr.json.gz",
    "group": "quests",
-   "size": 455521,
-   "sha256": "5578673ba30c7181c64314a46ec2e687db0fcd6096bcbdaa79879061e0743449",
-   "uncompressed_size": 13885625,
-   "uncompressed_sha256": "179bc2bc06b08161645bd00fee489ff0596c7b875a6195fc5f2e4c5ca7dc26bf"
+   "size": 520135,
+   "sha256": "cf8367229db287cb7ca52aa71c08e831863d72024a1defd1bdacd70e1711920c",
+   "uncompressed_size": 15705996,
+   "uncompressed_sha256": "24b508804a4f958fcdeabc234f7c983ffd09a284a300f2348173a9396862d025"
   },
   {
    "name": "effects.json.gz",
    "group": "classes",
-   "size": 37733,
-   "sha256": "5a1bbd8be49b7df113c9839fdd17a8728ae208e08452d3207c172c01d0ded48a",
-   "uncompressed_size": 208143,
-   "uncompressed_sha256": "d0a8cc3ebdd0d779f90aef654bcad96e015228c8e49dcbde7d96c30e389bc7ea"
+   "size": 96587,
+   "sha256": "61d0e2804b83c73a174ea01184af6514edcb20dab5fb432e9af59548d602761b",
+   "uncompressed_size": 519689,
+   "uncompressed_sha256": "ad77841768ac669ee016c89e596e7c854fe4eff9d7368dec377778e74a45a5b5"
+  },
+  {
+   "name": "emotes.json.gz",
+   "group": "other",
+   "size": 19118,
+   "sha256": "8e86ac9bb0229bcab9a34df1b0ee73b454da5a8874721b5aeacfa1fa4f805e46",
+   "uncompressed_size": 137369,
+   "uncompressed_sha256": "3848b760ee59f79c26eb04c86e6bb290ce869faa06c73293850d076ca153a965"
   },
   {
    "name": "factions.json.gz",
@@ -206,12 +247,28 @@
    "uncompressed_sha256": "02fedd4b7adabce5dd44b6c4310d1320bbe8a8b20b67817a1fcde706b057a17f"
   },
   {
+   "name": "hobbies.json.gz",
+   "group": "other",
+   "size": 47961,
+   "sha256": "b29ee10bfa1cf5b0e165d524cd7673acb6e24d52669476d997e0a43c08ffa2fa",
+   "uncompressed_size": 1143857,
+   "uncompressed_sha256": "2b2998329bc25ece4d0c74e8fb6d8535c746deab36cb5fa0198ff4fd93973402"
+  },
+  {
+   "name": "housing.json.gz",
+   "group": "other",
+   "size": 10526,
+   "sha256": "120dff376d7f8a25ae0902d7fa7412b261390a1e44d025ac9df572327750991c",
+   "uncompressed_size": 217654,
+   "uncompressed_sha256": "70c0d92f86973a4f01c9a9b3a6d96da610be6815a4b4e65725b297d50b3eda7f"
+  },
+  {
    "name": "instance-edges.json.gz",
    "group": "instances",
-   "size": 1045,
-   "sha256": "452b36323988a7a4bef59c629d7bd586f9a126c1d795941013caab1396fe5ff1",
-   "uncompressed_size": 21169,
-   "uncompressed_sha256": "de063c2de1e6f49a4acd5b4610785be1418d9368af24e595c2bc60c331b84d50"
+   "size": 1057,
+   "sha256": "ac997747a71e098d8bdbc6da0371b53105e9828b2d6c35eeca084809d76c64ad",
+   "uncompressed_size": 21188,
+   "uncompressed_sha256": "dbe1f93b34156a0d690543435c8e854bf6faf6e2ef45012bd2dd06f50fcf281a"
   },
   {
    "name": "instances.json.gz",
@@ -224,10 +281,10 @@
   {
    "name": "item-edges.json.gz",
    "group": "items",
-   "size": 920001,
-   "sha256": "654ddb4671bb8f3f6bf7dbf92bf04025cb381b7ea491807e854e04b3f51bb062",
-   "uncompressed_size": 32510392,
-   "uncompressed_sha256": "4529a405dabe757467fde4688d0c8ba30a7ddef494a8630992fb6650ef16954c"
+   "size": 920012,
+   "sha256": "d2e007d8378c704081245c96b48a011e7460b034d108c950df452377c7f80814",
+   "uncompressed_size": 32510411,
+   "uncompressed_sha256": "0f74bb4a72c56bd412e90b1643aaeedab1f781de69600c95faa323149a5d54d3"
   },
   {
    "name": "item-sets.json.gz",
@@ -296,10 +353,10 @@
   {
    "name": "mobs.json.gz",
    "group": "world",
-   "size": 579192,
-   "sha256": "8bc19c681f5c0609c8e3958a83755e7ae56a8dbf03777f24348e04439caef988",
-   "uncompressed_size": 4444598,
-   "uncompressed_sha256": "46d134483ae485800acde4f5dfc53d7e3ba0db35b7e468d6f8c5402c8b250fdd"
+   "size": 2638728,
+   "sha256": "393405ddf3640996ee7b5ff20d16ad884b16774924b362ca647bf5f852bc0029",
+   "uncompressed_size": 34503042,
+   "uncompressed_sha256": "6173063c6f64a786bbf93b3137bc7d272fad03125777d4750446fd0d7f24744b"
   },
   {
    "name": "mounts.json.gz",
@@ -336,10 +393,10 @@
   {
    "name": "recipe-edges.json.gz",
    "group": "recipes",
-   "size": 198170,
-   "sha256": "22a5177e3b8b65a3e668b4b0eb9873f75d6f108e256a681ab739d10879a9f401",
-   "uncompressed_size": 6616491,
-   "uncompressed_sha256": "5512ef460e71f0a79ab800f976efe48fc73d4be2d37e55f68c3b506a3b2ee7c9"
+   "size": 198186,
+   "sha256": "f6c41eb660882680288cc9e6db0f67de02fd4b3eaaee1d8b533700a6d79b9876",
+   "uncompressed_size": 6616510,
+   "uncompressed_sha256": "ea1397897c124b67cd2c520a0a834b43c031a88501e559557524a602386c82d4"
   },
   {
    "name": "recipes.json.gz",
@@ -348,6 +405,14 @@
    "sha256": "5fe130406862460314ecc9b2f7af1bc53dbf644faff97bd7c1283d97de327eef",
    "uncompressed_size": 5586798,
    "uncompressed_sha256": "8caf2e17209a6d264838de0ec97c136998675b87011fb5a4ea9168f5f738b6e7"
+  },
+  {
+   "name": "reputation-modifiers.json.gz",
+   "group": "other",
+   "size": 5207,
+   "sha256": "9b74fee8f4b847e07a232428820af7d5d3d64822cb3138386d41dfe43fd8bc6d",
+   "uncompressed_size": 52246,
+   "uncompressed_sha256": "12936bcb334b160f074d42d6cb48ccafe8d00a57cc76cedfb9f7ade392f7cc1f"
   },
   {
    "name": "skills.json.gz",
@@ -408,18 +473,18 @@
   {
    "name": "vendor-edges.json.gz",
    "group": "vendors",
-   "size": 623073,
-   "sha256": "6c422459809c8807324660c0508516cae1b5a065aeaba87f7fa6bd22e9907584",
-   "uncompressed_size": 25960016,
-   "uncompressed_sha256": "67cda32ee0721581e2273ff841666d12bee2ea9416f2c0d9a415e3b171d4a14b"
+   "size": 623085,
+   "sha256": "1c2dec4aeec4b05de37800cd73dcb322c907e4ea64e5d60e61fde617346c6993",
+   "uncompressed_size": 25960035,
+   "uncompressed_sha256": "0f24d7db241103ff2128cba9f664d2c4269ddcb65a17de4966d92372800d59df"
   },
   {
    "name": "vendors.json.gz",
    "group": "vendors",
-   "size": 750216,
-   "sha256": "ed378c899ed450afc404882cef296d1fdd1206f95bdbb313c2194d270aaad0d4",
+   "size": 750343,
+   "sha256": "c828755d7910d872bdbe191e536ea754d0bb494c0e75e536fe543d35d1d8e7ec",
    "uncompressed_size": 7270639,
-   "uncompressed_sha256": "fa001d473b580cefbe58bb0e66b50e401b8dd2da6c355b300f79d1fed9478e41"
+   "uncompressed_sha256": "84125f029d2426bc6c6d1f3289b941cb2a4f18d639c6bc793a869a6001f30aa0"
   },
   {
    "name": "virtues.json.gz",
