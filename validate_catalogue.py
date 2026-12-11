@@ -31,7 +31,7 @@ VOCABULARY = {
     'prerequisite', 'reward', 'grants', 'ingredient', 'result', 'member_of',
     'sold_by', 'bartered_for', 'dropped_in', 'detects', 'located_in', 'part_of',
     'same_as', 'requires_class', 'requires_level', 'requires', 'bestowed_by',
-    'follows',
+    'follows', 'targets', 'counts',
 }
 EDGE_FILES = ('edges-de.json', 'edges-en.json', 'edges-fr.json',
               'item-edges.json', 'recipe-edges.json', 'vendor-edges.json',
@@ -172,6 +172,9 @@ def main() -> int:
     factions = data('factions.json')
     if factions:
         known['faction'] = set((factions.get('factions') or {}).keys())
+    mobs = data('mobs.json')
+    if mobs:
+        known['mob'] = set((mobs.get('mobs') or {}).keys())
     # effects.json only covers the effects of sets and traits; a quest
     # requirement may name another one, so effect targets stay external.
     titles = data('titles.json')
