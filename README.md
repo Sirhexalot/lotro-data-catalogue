@@ -53,28 +53,46 @@ fetch only what it needs:
 
 Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 
+### Build 2026-12-13
+
+The 2026-12-13 build packs the client patch of 09.12.2026 (`data_date:
+2026-12-09`): 54 files, 776,227,764 bytes unpacked. It adds four families the
+2026-12-09 build did not carry:
+
+| Family | File | Records |
+|---|---|---|
+| warband | `warbands.json` | 84 leaders, 97 warband quests |
+| mission | `missions.json` | 415 (3 hidden) |
+| relic | `relics.json` | 706 |
+| barter requirement | `vendors.json` → `barter.profiles.*.requires` | 1,564 of 3,468 profiles, 1,654 requirement rows |
+
+The build carries 2,393,140 edges in eight edge files.
+
 ## Entities
 
 | Entity | Records |
 |---|---|
-| quest | 15,692 (15,118 visible) |
-| deed | 5,534 |
-| item | 152,088 |
-| recipe | 7,925 |
+| quest | 15,702 (15,128 visible) |
+| deed | 5,536 |
+| item | 152,259 |
+| recipe | 7,930 |
 | vendor / barterer | 2,293 |
 | container (chest) | 5,736 |
 | instance | 167 |
 | landmark | 2,809 |
 | item set | 2,223 |
 | class | 12 playable + 7 monster-player |
-| trait | 3,929 |
-| skill | 13,620 |
-| title | 3,146 |
+| trait | 3,955 |
+| skill | 13,685 |
+| title | 3,153 |
 | virtue | 20 |
 | mount | 335 (293 in the collection) |
 | task | 551 |
 | bauble | 98 |
 | collection | 29 (22 mount sets, 7 pet sets) |
+| warband | 84 |
+| mission | 415 (3 hidden) |
+| relic | 706 |
 
 Hidden quests and deeds (test and developer content) stay in the data and are
 **flagged**, not dropped, so a consumer can decide. See `hidden` /
@@ -149,6 +167,36 @@ hobbit/dwarf and once for man/elf/beorning/high-elf.
 Fields are **sparse by design**: a record carries only what the source evidences.
 A missing field means "not stated", never "zero" or "no".
 
+### Warband, mission and relic fields
+
+A warband is one landscape leader, keyed by its creature id: localized name,
+title and description, level, area path and area, the places it patrols, its
+warband quests and deeds, whether it repeats, its group size, reputation, loot
+and `min_level` where stated. The client has no warband object; the row is built
+from the warband quest's kill objective and its title prefix.
+
+A mission is keyed by its client id: localized name and description, level band,
+player and group sizes, difficulty tiers, `delving_eligible`, linked quest, area
+path and area, repeatability, loot, `requires` and `hidden` (with
+`hidden_reason`) for the three test entries. A field appears only where the
+source states it.
+
+A relic is keyed by its client id: localized name, `type` and `types`
+(`SETTING`, `GEM`, `RUNE`, `CRAFTED_RELIC`), tier, item level, the slots it fits
+(`container_slots`, `slots`), deconstruction value, stats, refund, and where
+present `required_item_level`, `min_level`, sealed items, relic lists, treasure
+groups, class restrictions, extra stats and effects. A relic's stats resolve
+through `stats.json`; none are unresolved in this build.
+
+### Barter requirements
+
+`vendors.json` carries the barter profiles under `barter.profiles`. A profile
+that the vendor gates carries `requires`, one entry per requirement: faction
+(with tier), quest, world event (with the client's text), class list,
+`min_level` or `monster_player`. In this build 1,564 of 3,468 profiles state
+requirements, 1,654 rows in all. The values are the client's, kept as stated;
+they are not turned into edges.
+
 ## Relations
 
 This is what the raw DAT export does not give you — it carries the client's
@@ -167,25 +215,30 @@ in one shape.
 ```
 
 `source` names the field the edge came from. An edge without a source is not
-written. 2,161,535 edges in this build, in six files.
+written. 2,393,140 edges in this build, in eight files.
 
 ### Vocabulary
 
 | Kind | From → to | Meaning | Edges |
 |---|---|---|---|
-| `prerequisite` | quest/deed → quest/deed | needs the target first | 7,979 |
-| `reward` | quest/deed → item | the entry gives that item | 23,201 |
-| `grants` | quest/deed → title, virtue, trait, emote | grants it without being a reward item | 3,450 |
-| `located_in` | quest/deed → area | belongs to that area; `attributes.level` says which level of the tree | 33,196 |
-| `detects` | quest/deed → landmark | the entry detects that landmark | 2,430 |
-| `ingredient` | recipe → item | the target is used up | 29,008 |
-| `result` | recipe → item | the target is produced | 12,482 |
+| `prerequisite` | quest/deed → quest/deed | needs the target first | 23,961 |
+| `reward` | quest/deed → item | the entry gives that item | 69,642 |
+| `grants` | quest/deed → title, virtue, trait, emote | grants it without being a reward item | 10,377 |
+| `bestowed_by` | quest/deed → npc | the quest's bestowal role names that NPC | 34,590 |
+| `follows` | quest → quest | the quest's next-quest link | 10,272 |
+| `located_in` | quest/deed → area | belongs to that area; `attributes.level` says which level of the tree | 100,737 |
+| `detects` | quest/deed → landmark | the entry detects that landmark | 7,290 |
+| `targets` | quest/deed → mob | an objective names that creature | 10,440 |
+| `counts` | deed → quest/deed | an objective wants that entry completed | 18,375 |
+| `requires` | quest/deed → race, faction, profession, trait, effect, rank, level, world event | the permission blob requires it | 13,830 |
+| `ingredient` | recipe → item | the target is used up | 29,038 |
+| `result` | recipe → item | the target is produced | 12,491 |
 | `member_of` | item → set | the target is a set | 11,159 |
-| `same_as` | item → item | the member points at its variant group's representative | 60,364 |
-| `requires_class` | item → class | restricted to that class; a multi-class item yields one edge per class | 32,504 |
-| `requires_level` | item → level | restricted to that character level | 149,595 |
-| `sold_by` | item → vendor | the vendor sells it | 91,818 |
-| `bartered_for` | item → vendor | the vendor hands it out for barter | 103,082 |
+| `same_as` | item → item | the member points at its variant group's representative | 62,451 |
+| `requires_class` | item → class | restricted to that class; a multi-class item yields one edge per class | 32,522 |
+| `requires_level` | item → level | restricted to that character level | 149,765 |
+| `sold_by` | item → vendor | the vendor sells it | 91,820 |
+| `bartered_for` | item → vendor | the vendor hands it out for barter | 103,113 |
 | `dropped_in` | item → container | it can drop there; the per-class chance is in `containers.json` | 1,601,101 |
 | `part_of` | instance → cluster | the finder category it belongs to | 166 |
 
@@ -195,6 +248,9 @@ written. 2,161,535 edges in this build, in six files.
 |---|---|
 | `prerequisite` | the requirement blob of the source record, resolved |
 | `reward`, `grants` | the reward table the entry points at, resolved to items, titles, virtues, traits |
+| `bestowed_by`, `follows` | the quest's bestowal roles and next-quest link |
+| `targets`, `counts` | the objective events, resolved to creatures and quest/deed entries |
+| `requires` | the permission blob of the source record, resolved per requirement kind |
 | `located_in` | the map path assigned during the build |
 | `detects` | the landmark reference in the source record |
 | `same_as` | identical name in DE/EN/FR plus category and slot; the lowest id represents the group |
@@ -234,9 +290,12 @@ second source.
 | `schema: 1` | the format of these data files |
 | `generator_version` | the release of the tool that wrote them (`llb.__version__`) |
 | `builder_schema: 3` | the revision of the builder logic that produced them |
+| `data_date` | the client patch date the build comes from (present in newer builds) |
 
-The three are deliberately separate: the format can stay at `schema: 1` while the
-tool moves on, and a builder revision says nothing about the format. The
+The format, the generator and the builder revision are deliberately separate:
+the format can stay at `schema: 1` while the tool moves on, and a builder
+revision says nothing about the format. `data_date` is provenance, not a
+version. The
 generator version is a statement, not a check — the validator only reports it.
 
 - Field and edge names are **stable within schema 1**. A removal or rename gets a
@@ -252,9 +311,10 @@ generator version is a statement, not a check — the validator only reports it.
 - **No completeness claim.** A missing relation means the source had none, the
   target is outside this dataset, or the builder does not emit that kind.
 - **Game text.** Names and descriptions are the game's, not ours.
-- The nine non-quest requirement kinds of the game (race, faction, profession,
+- The non-quest requirement kinds of the game (race, faction, profession,
   trait, effect, glory rank, difficulty, level cap, world event) are fields on
-  the record, not edges yet.
+  the record and, where the build resolves them, `requires` edges carrying the
+  kind; a requirement the build cannot resolve stays a field.
 
 ## Provenance
 
