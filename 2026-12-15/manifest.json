@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-15",
- "generated_utc": "2026-12-15T08:38:13Z",
+ "generated_utc": "2026-12-15T09:35:27Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -238,10 +238,10 @@
   {
    "name": "emotes.json.gz",
    "group": "other",
-   "size": 48687,
-   "sha256": "65e430873a6e03f01c08a8d363e1fa89f6ac725244e49b2d134c48b6e1665936",
-   "uncompressed_size": 334543,
-   "uncompressed_sha256": "98dd17534bc3cf6589e1d0270a6c1deb4c1c854b64d37293f71f00ae359eb406"
+   "size": 48858,
+   "sha256": "627c3c30e4587bb79604d429a1e5de30081cccb99f37becadc70ba37b9f83b23",
+   "uncompressed_size": 337073,
+   "uncompressed_sha256": "da3723641aea46151794381a4f92d4ef8458f475c3245a4291768427d596580a"
   },
   {
    "name": "factions.json.gz",
@@ -262,10 +262,10 @@
   {
    "name": "housing.json.gz",
    "group": "other",
-   "size": 11951,
-   "sha256": "b08734575ddd7caaf6a048f16d23882395dbf7e958bb53056aad79456ede8488",
-   "uncompressed_size": 287801,
-   "uncompressed_sha256": "3c1c0ef4ef100c58876d3606564b550dc096a8f70b7c15c13caf3665bbf4d668"
+   "size": 12113,
+   "sha256": "c57ba85a71231d03b72b6d616cfbceaa2b0644d8b567b1a9826e637f5c4e3d47",
+   "uncompressed_size": 289004,
+   "uncompressed_sha256": "08a0d1cf90ae689633d8c538d3c4b4205ac6c3dd133df2780bfce64f1df8df4a"
   },
   {
    "name": "instance-edges.json.gz",
@@ -366,10 +366,10 @@
   {
    "name": "mobs.json.gz",
    "group": "world",
-   "size": 3065007,
-   "sha256": "e6f92855dcde0421a127b2acb7a6c7b768eb0f256eb3cd1bb8be6fd9a293cbbe",
-   "uncompressed_size": 44409228,
-   "uncompressed_sha256": "098742bbd498f2f12ad0d45aed0451ff26ef08011ea116cb5fc4d75617e65dc3"
+   "size": 3244185,
+   "sha256": "45f51e5612c0a3cdf7cd7c1feb1b5d9f228be7d0e3cc71f584b3eb92ddfeb1c7",
+   "uncompressed_size": 46718663,
+   "uncompressed_sha256": "283ef093b8335a42b64b52ae018c8654901bbe1e5bc96aa8440a291c467102c0"
   },
   {
    "name": "mounts.json.gz",
@@ -414,10 +414,10 @@
   {
    "name": "recipes.json.gz",
    "group": "recipes",
-   "size": 537368,
-   "sha256": "6105199c07be9ffc8b62062356e9fcd546ca267c73cdb24cde5a7743c29cbd7b",
-   "uncompressed_size": 6600114,
-   "uncompressed_sha256": "8daa695e1b1c677bd1442ee9d4808ed51e3100c6dd92a64bb3a2aee0c3f3ff44"
+   "size": 539289,
+   "sha256": "170aee6bd7e0597f3ebc22d12b2fe63f94a9a90285e62d98b91bffbd5021096b",
+   "uncompressed_size": 6640252,
+   "uncompressed_sha256": "e9f2f8d83619633404b4025e86dca48e3256435ff661d677550b5d16c220e276"
   },
   {
    "name": "relics.json.gz",
@@ -486,10 +486,10 @@
   {
    "name": "travel.json.gz",
    "group": "world",
-   "size": 188205,
-   "sha256": "3f7fe086afec23a50e56d48d791ebfc991fe74998fb07e16d315dc762c7fb781",
-   "uncompressed_size": 2954035,
-   "uncompressed_sha256": "eccf4f98c20568e1f1c85924ba57d903f12a5f1809d22463ba83121ce84839f7"
+   "size": 203381,
+   "sha256": "8e23b99175c251717bcc289cb41a06fc0f38de5c28867a8218989fac7f65d990",
+   "uncompressed_size": 3211550,
+   "uncompressed_sha256": "c9332e739cb5b72a794a0b145b5fcdedd8d4fd1520b991e909a2cbb595650bd3"
   },
   {
    "name": "vendor-edges.json.gz",
@@ -519,9 +519,9 @@
    "name": "warbands.json.gz",
    "group": "other",
    "size": 23946,
-   "sha256": "244931fd212bcc27bcb6777fccaed15e81a0a02713a2d773eea04435a3751fd4",
+   "sha256": "64aee4cdca88ef2f2434696d03c3f2397be67ef24874c4da87b8e7f5a0cfbb32",
    "uncompressed_size": 136631,
-   "uncompressed_sha256": "14f7cb6550684b258711da5b51a11951ea28a08ce0065c99687c31578065f428"
+   "uncompressed_sha256": "c112fb4eec7eb5bf85df7270dd5149bb6360564ee36454402032ce6bf7f9b02b"
   }
  ]
 }

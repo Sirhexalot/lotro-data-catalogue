@@ -47,7 +47,7 @@ Sizes below are for the 2026-12-15 build.
 | `instances` | `instances.json`, `instance-edges.json` | 0.1 MB |
 | `landmarks` | `landmarks.json` | 0.3 MB |
 | `classes` | `classes.json`, `class-enums.json`, `skills.json`, `effects.json`, `traits.json`, `trait-trees.json`, `races.json`, `professions.json` | 1.5 MB |
-| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json`, `milestones.json` | 4.4 MB |
+| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json`, `milestones.json` | 4.6 MB |
 | `mounts` | `mounts.json` | 0.04 MB |
 | `tasks` | `tasks.json` | 0.2 MB |
 | `baubles` | `baubles.json` | 0.01 MB |
@@ -60,27 +60,41 @@ Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 ### Build 2026-12-15
 
 The 2026-12-15 build packs the client patch of 09.12.2026 (`data_date:
-2026-12-09`): 54 files, 61,424,193 bytes packed, 910,475,673 bytes unpacked.
+2026-12-09`): 54 files, 61,620,801 bytes packed, 913,086,494 bytes unpacked.
 Record and edge counts stay at 15,702 quests, 5,536 deeds and 2,393,140 edges;
 the existing entities gain fields that were already in the client export:
 
 - **Items:** `value`, `icon_background`, `icon_shadow`, `icon_underlay`,
-  `item_class` and localized `item_class_label`.
-- **Recipes:** `xp`, `guild`, `one_time` and localized `facility` (the effect
-  name of the required crafting facility).
+  `item_class` and localized `item_class_label` (152,232 items carry a class;
+  the other 27 have no `Item_Class` property in the client).
+- **Recipes:** `xp`, `guild`, `one_time`, localized `facility` (7,573 recipes;
+  357 state no facility property) and `cooldown` in seconds resolved through
+  the client's `CooldownControl` duration map (2,262 recipes: 64,800 s,
+  237,600 s or 583,200 s).
 - **Mobs:** localized classification labels (`genus_labels`, `species_label`,
   `sub_species_label`, `alignment_label`, `class_label`,
-  `class_filter_label`), `gender`, `trophies` and `faction`.
+  `class_filter_label`), `gender`, `trophies`, `faction` and `areas` (the
+  distinct placement areas with localized names from `geo-areas.json`; 17,800
+  mobs). No `quests` convenience field: it would make the mob and catalogue
+  stages cyclic; consumers use the `targets` edges.
 - **Emotes:** the four chat messages `first_person`, `third_person`,
-  `first_person_target` and `third_person_target`.
+  `first_person_target` and `third_person_target`; `hidden`
+  (`Emote_HideInEmotesPage`, 25), `store` (`Emote_WebStoreItem`, 67) and
+  `store_exclusive` (`Emote_MTXExclusive`, 43).
 - **Virtues:** `trait_id`, `description`, `max_rank`, `min_level` and `icon`
   for all 20 records.
 - **Titles:** `placement` (`before`/`after`) and the localized `template`.
 - **Dungeons:** `requires` (trait needed to enter; 117 records).
-- **Housing:** `characteristic_traits` with localized names (225 houses).
+- **Housing:** `characteristic_traits` with localized names (225 houses), and
+  per homestead the template's `house_plots`, `initial_instances`,
+  `rollout_step` and `occupancy_threshold` (no static total of neighbourhoods).
 - **Hobbies:** all 10 title names resolved.
-- **Travel:** `swift` and `paper_items` on every route.
-- **Landmarks:** all 6,000 `placements` over 2,761 landmarks.
+- **Travel:** `swift` and `paper_items` on every route, plus `sold_by` node ids
+  on every route and `masters` travel-NPC ids where the selling nodes have one
+  (5,301 routes).
+- **Landmarks:** all 6,000 `placements` over 2,761 landmarks; `discoverable`
+  stays out because the client's `MapNote_Discoverable` is an index, not a
+  boolean flag (documented as open).
 - **Quests:** `contains_instance_quest`, `can_bestow_inside_instance`,
   `show_raid_in_journal`, `auto_share` and `pay_to_repeat_cost`; detail
   `targets` carry the client location fields `objective_index`,
