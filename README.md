@@ -35,27 +35,58 @@ gunzip -c 2026-12-07/catalogue.json.gz | head -c 200
 `manifest.json` in a build names the group of every file, so a consumer can
 fetch only what it needs:
 
-Sizes below are for the 2026-12-14 build.
+Sizes below are for the 2026-12-15 build.
 
 | Group | Files | Packed |
 |---|---|---|
-| `quests` | `catalogue.json`, `catalogue-details-<lang>.json`, `edges-<lang>.json`, `npcs.json` | 19.4 MB |
-| `items` | `items.json`, `item-edges.json`, `item-sets.json`, `item-stats.json`, `item-variants-<lang>.json` | 10.6 MB |
+| `quests` | `catalogue.json`, `catalogue-details-<lang>.json`, `edges-<lang>.json`, `npcs.json` | 27.3 MB |
+| `items` | `items.json`, `item-edges.json`, `item-sets.json`, `item-stats.json`, `item-variants-<lang>.json` | 11.8 MB |
 | `recipes` | `recipes.json`, `recipe-edges.json` | 0.7 MB |
 | `vendors` | `vendors.json`, `vendor-edges.json` | 1.3 MB |
 | `containers` | `containers.json`, `container-edges.json` | 10.6 MB |
 | `instances` | `instances.json`, `instance-edges.json` | 0.1 MB |
-| `landmarks` | `landmarks.json` | 0.2 MB |
+| `landmarks` | `landmarks.json` | 0.3 MB |
 | `classes` | `classes.json`, `class-enums.json`, `skills.json`, `effects.json`, `traits.json`, `trait-trees.json`, `races.json`, `professions.json` | 1.5 MB |
-| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json`, `milestones.json` | 3.9 MB |
+| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json`, `milestones.json` | 4.4 MB |
 | `mounts` | `mounts.json` | 0.04 MB |
 | `tasks` | `tasks.json` | 0.2 MB |
 | `baubles` | `baubles.json` | 0.01 MB |
 | `collections` | `collections.json` | 0.002 MB |
 | `relics` | `relics.json` | 0.06 MB |
-| `other` | `allegiances.json`, `cosmetic-pets.json`, `dungeons.json`, `emotes.json`, `hobbies.json`, `housing.json`, `missions.json`, `reputation-modifiers.json`, `warbands.json` | 0.32 MB |
+| `other` | `allegiances.json`, `cosmetic-pets.json`, `dungeons.json`, `emotes.json`, `hobbies.json`, `housing.json`, `missions.json`, `reputation-modifiers.json`, `warbands.json` | 0.4 MB |
 
 Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
+
+### Build 2026-12-15
+
+The 2026-12-15 build packs the client patch of 09.12.2026 (`data_date:
+2026-12-09`): 54 files, 61,424,193 bytes packed, 910,475,673 bytes unpacked.
+Record and edge counts stay at 15,702 quests, 5,536 deeds and 2,393,140 edges;
+the existing entities gain fields that were already in the client export:
+
+- **Items:** `value`, `icon_background`, `icon_shadow`, `icon_underlay`,
+  `item_class` and localized `item_class_label`.
+- **Recipes:** `xp`, `guild`, `one_time` and localized `facility` (the effect
+  name of the required crafting facility).
+- **Mobs:** localized classification labels (`genus_labels`, `species_label`,
+  `sub_species_label`, `alignment_label`, `class_label`,
+  `class_filter_label`), `gender`, `trophies` and `faction`.
+- **Emotes:** the four chat messages `first_person`, `third_person`,
+  `first_person_target` and `third_person_target`.
+- **Virtues:** `trait_id`, `description`, `max_rank`, `min_level` and `icon`
+  for all 20 records.
+- **Titles:** `placement` (`before`/`after`) and the localized `template`.
+- **Dungeons:** `requires` (trait needed to enter; 117 records).
+- **Housing:** `characteristic_traits` with localized names (225 houses).
+- **Hobbies:** all 10 title names resolved.
+- **Travel:** `swift` and `paper_items` on every route.
+- **Landmarks:** all 6,000 `placements` over 2,761 landmarks.
+- **Quests:** `contains_instance_quest`, `can_bestow_inside_instance`,
+  `show_raid_in_journal`, `auto_share` and `pay_to_repeat_cost`; detail
+  `targets` carry the client location fields `objective_index`,
+  `condition_index`, `target_id`, `cell`, `block_x`, `block_y`, `local_x`,
+  `local_y` and `local_z`.
+- **Deeds:** `min_level`.
 
 ### Build 2026-12-14
 
