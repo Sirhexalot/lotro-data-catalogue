@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-15",
- "generated_utc": "2026-12-15T11:39:13Z",
+ "generated_utc": "2026-12-15T12:42:24Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -54,6 +54,7 @@
    "traits.json.gz"
   ],
   "world": [
+   "areas.json.gz",
    "disenchantments.json.gz",
    "factions.json.gz",
    "milestones.json.gz",
@@ -106,6 +107,14 @@
    "uncompressed_sha256": "336771476c8b567cbaebeb3ccf1d60972706f5422d8709dadb4a6ea398a8b4d0"
   },
   {
+   "name": "areas.json.gz",
+   "group": "world",
+   "size": 29148,
+   "sha256": "8888d29c51f34bdec36b532d661493cec1dcfb81e939fda34759f6c8fd89be90",
+   "uncompressed_size": 201932,
+   "uncompressed_sha256": "609491462b22e668467f688e26351f937b54f1d137db693a1691611dd004e478"
+  },
+  {
    "name": "baubles.json.gz",
    "group": "baubles",
    "size": 15312,
@@ -116,42 +125,42 @@
   {
    "name": "birds.json.gz",
    "group": "birds",
-   "size": 93660,
-   "sha256": "212d049cc877c085935e6bc64fc57259e70f2e8e339e08f9c8169a09c793458d",
+   "size": 93661,
+   "sha256": "8a898f83bed2f7e5b09821aef0159b627203b8b6915cd814e07d7fe1ea66a89b",
    "uncompressed_size": 763261,
-   "uncompressed_sha256": "923e2732fbc3a5fef54b1283f30c14d2be62de1fc73582629fe320713dba3f7b"
+   "uncompressed_sha256": "ed022aa2695e7e6649c1e0ae510c2397569e277faf7b59705736e9bfff63338d"
   },
   {
    "name": "catalogue-details-de.json.gz",
    "group": "quests",
-   "size": 7883680,
-   "sha256": "39b90c2441f5054d81fc91b46b5d6e54bbaa298f008039d95845184cfc757527",
+   "size": 7883678,
+   "sha256": "736144f5b6563f2319e82346cd753eedf59d4a7e2ffb84714a0e23fe54f37035",
    "uncompressed_size": 65381593,
-   "uncompressed_sha256": "e660aadc2bb509da87eb04711eac5d62035fb6a5dcd8d793d67d5b7c7c33cb42"
+   "uncompressed_sha256": "9c9e440ce7c3427ed8697f7da2d30322fa05c689fd79d79f3725b25d9b211b2d"
   },
   {
    "name": "catalogue-details-en.json.gz",
    "group": "quests",
-   "size": 7399511,
-   "sha256": "ceb2b3c0f7a39af9addb0d38bd22d513c526a85e6ff6b12a1dbc0d1a317dbb4d",
+   "size": 7399509,
+   "sha256": "a543ddaae5ebc34ec84147fecffe457e57f5d769c4f4ab115966fb73dad6963d",
    "uncompressed_size": 63783070,
-   "uncompressed_sha256": "322ae727ae4ee7c82c78bef20e9565745c4434305382236d52a6b007ccfcb75e"
+   "uncompressed_sha256": "43b428c211d46bb6d79d883d658acfaaae1e2c004ba8e1601486fa5ed22d67e0"
   },
   {
    "name": "catalogue-details-fr.json.gz",
    "group": "quests",
-   "size": 7793800,
-   "sha256": "5f922d089c1e9b0825fcf4abaeb8c910d8f1cf1680872de15489461706b54250",
+   "size": 7793794,
+   "sha256": "7fca35f5e910e31c499721ec36016cf1037f97f4bd64a5e6d2f9ddb5c60f1a30",
    "uncompressed_size": 65464364,
-   "uncompressed_sha256": "ca72347a4e85bc35751c38a93fd13374958ea3feb074a9366089d612efc24361"
+   "uncompressed_sha256": "718f1054798a7ac0b40c3e0833b5299097bece9a7ab626aef70daf8784c8ce21"
   },
   {
    "name": "catalogue.json.gz",
    "group": "quests",
-   "size": 2320983,
-   "sha256": "d68b235224ae8331b09f36d35b828a3a28aaf89f606f723bfc101fa9f314b80c",
-   "uncompressed_size": 35596758,
-   "uncompressed_sha256": "29f1f8d75d00eb981a0ebc41114d0d5816537c9096e8c4e7b35c609c0914a833"
+   "size": 2328763,
+   "sha256": "97dff6fcbaffe5a5c45281a4b02c8c22a2bb99cefb2cf7fe2aa232830b284384",
+   "uncompressed_size": 35647830,
+   "uncompressed_sha256": "ac4ec97e5ca51bfa08f0d6009bbf2c034d975ad148f2f774836e59f7064a0f3b"
   },
   {
    "name": "class-enums.json.gz",
@@ -220,26 +229,26 @@
   {
    "name": "edges-de.json.gz",
    "group": "quests",
-   "size": 520136,
-   "sha256": "803c8c2b04a050d2c0c0ba112d0c1498639b160fbe378a83ff1c0f4f36de29c1",
-   "uncompressed_size": 15705996,
-   "uncompressed_sha256": "7b59b0f59652dfdcf71695ea05c1a215bad5a7813a6b455c926735f13551474a"
+   "size": 520282,
+   "sha256": "0c8a4b594bd37e6b2480569417a923935f9cc9a145c5fb425b2cfa33a404d9c3",
+   "uncompressed_size": 15707309,
+   "uncompressed_sha256": "b2c896ec41e4fa7a1bc5e262acddf8b13aab35812f9ae89ab4e2f63f7ffd31e9"
   },
   {
    "name": "edges-en.json.gz",
    "group": "quests",
-   "size": 520136,
-   "sha256": "8165d84a750313a2671c0a2d1b418e27184ba995c5ef8be732a80940820df211",
-   "uncompressed_size": 15705996,
-   "uncompressed_sha256": "d84cf715b94fe412fd18c8c1f30b1411d872aef696469d7088108b91ee87f99b"
+   "size": 520282,
+   "sha256": "ea8e42c3f8644c6b9b41c5371a64133262a6b948aebbfc7123967d0f8b38fd82",
+   "uncompressed_size": 15707309,
+   "uncompressed_sha256": "c6d40795e206b92c09c25aa104824b480a05d198a8dfa0279d81e20a541ff9de"
   },
   {
    "name": "edges-fr.json.gz",
    "group": "quests",
-   "size": 520135,
-   "sha256": "cf8367229db287cb7ca52aa71c08e831863d72024a1defd1bdacd70e1711920c",
-   "uncompressed_size": 15705996,
-   "uncompressed_sha256": "24b508804a4f958fcdeabc234f7c983ffd09a284a300f2348173a9396862d025"
+   "size": 520281,
+   "sha256": "6ac3cb7401d910265126f09b1b54a0a0aae70d6d0a37f0c9fdd99068ebb0223e",
+   "uncompressed_size": 15707309,
+   "uncompressed_sha256": "26ab1d824db95f3d12bb506035f4009ee33138811ac96dcabf16376b04efe481"
   },
   {
    "name": "effects.json.gz",
@@ -260,10 +269,10 @@
   {
    "name": "encounters.json.gz",
    "group": "encounters",
-   "size": 446661,
-   "sha256": "fa7e83abd1ffe6d4311c216046cc2b98d69df960a8efe9f67ba78ad1cdb2b2a9",
+   "size": 446657,
+   "sha256": "2a7cc79d66b4adfb46c8a64fb715b51e382bc5435e1d1985802112e6bf151b80",
    "uncompressed_size": 1520648,
-   "uncompressed_sha256": "7b8de7b15e6e07069507688af061cf93554d4a986dc721ff89f0716543dfe63f"
+   "uncompressed_sha256": "a7b9986e9c2634aacbda50145962996e232f369f719f4d5492cafae34a72ff7a"
   },
   {
    "name": "factions.json.gz",
@@ -380,10 +389,10 @@
   {
    "name": "missions.json.gz",
    "group": "other",
-   "size": 95133,
-   "sha256": "9a9a25d62729116b6d1f962a7ab050537003874cfb60b7349f09e96e8c4b52d5",
+   "size": 95128,
+   "sha256": "11e60efcdb400a3be00e1057cf987d988dddfd04e187c128c42150be9b8d0f4d",
    "uncompressed_size": 384928,
-   "uncompressed_sha256": "31aca39e6fa605995ce5d79b360a2ccb60906ee1bf638b6ce4169f2ec9160d60"
+   "uncompressed_sha256": "d389251d4b5f7133b968f03801552510f0c25b42c76cf80ffa61561af546effb"
   },
   {
    "name": "mobs.json.gz",
@@ -540,10 +549,10 @@
   {
    "name": "warbands.json.gz",
    "group": "other",
-   "size": 23949,
-   "sha256": "d0f4efa62fe68fa68fd382981a6f638b60de7bde21cc79332b09dfa2cd769d04",
-   "uncompressed_size": 136631,
-   "uncompressed_sha256": "201a37b4629050568aab7c92ef8c39a0df0fa5a70b01a81790a00723047ff460"
+   "size": 23982,
+   "sha256": "a5457b9c87444754569ce06b6a11719e80452d3df070183ae9756f8dfd7ac1f8",
+   "uncompressed_size": 136574,
+   "uncompressed_sha256": "50caa0ecbbc423dce824d8f050e109126193de6dfb5f4acb686051ca6dd11602"
   }
  ]
 }

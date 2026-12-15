@@ -47,7 +47,7 @@ Sizes below are for the 2026-12-15 build.
 | `instances` | `instances.json`, `instance-edges.json` | 0.1 MB |
 | `landmarks` | `landmarks.json` | 0.3 MB |
 | `classes` | `classes.json`, `class-enums.json`, `skills.json`, `effects.json`, `traits.json`, `trait-trees.json`, `races.json`, `professions.json` | 1.5 MB |
-| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json`, `milestones.json` | 4.6 MB |
+| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json`, `milestones.json`, `areas.json` | 4.6 MB |
 | `mounts` | `mounts.json` | 0.04 MB |
 | `tasks` | `tasks.json` | 0.2 MB |
 | `baubles` | `baubles.json` | 0.01 MB |
@@ -62,10 +62,34 @@ Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 ### Build 2026-12-15
 
 The 2026-12-15 build packs the client patch of 09.12.2026 (`data_date:
-2026-12-09`): 56 files, 62,212,879 bytes packed, 915,708,574 bytes unpacked.
+2026-12-09`): 57 files, 62,250,260 bytes packed, 915,965,460 bytes unpacked.
 Record and edge counts stay at 15,702 quests, 5,536 deeds and 2,393,140 edges;
 the existing entities gain fields that were already in the client export, and
-two optional entity files are added:
+two optional entity files are added. The 2026-12-15 build was refreshed after
+the area migration (catalogue schema 2):
+
+- **Areas (`areas.json`) and area tree:** all 679 client class-690 area rows
+  stay explicit (606 names, 52 duplicate names over 73 extra rows; 611
+  assigned, 53 duplicate, 15 hidden test/placeholder rows). `area_tree` keeps
+  8 regions and 78 zones and gains complete client geography: 638 area nodes
+  (602 visible client areas under the client territory's zone, 8 hidden client
+  nodes, 28 existing special names), with `client_ids` and `icon` on
+  client-derived nodes and 9 self-named client areas merged into their zone
+  node. 21 removed legacy keys are mapped in `area_aliases`. 527 quests and 12
+  deeds moved to the client territory's zone / `(King's Gondor)` area;
+  `located_in` edges and the structured fields follow. Thematic branches are
+  unchanged. `catalogue.json`, details and edges are **schema 2** (`areas.json`
+  is schema 1); `builder_schema` is 4. Downstream `warbands.json` (21 area
+  links) and source hashes in `birds.json`, `missions.json` and
+  `encounters.json` changed accordingly.
+- **Birds (`birds.json`):** 470 class-796 bird items with DE/EN/FR names,
+  Elvish name and gloss, the class/subclass/type/found-in/habitats parsed from
+  each localized Description block, `ItemQuality` quality with label, numeric
+  `bird_type` with its exact client enum identifier `bird_type_label`
+  (`HobbyBirdType`, 587203737; literal, not localized), numeric `bird_call` (a
+  sound Data File ID without a name table), icons and background, and evidenced
+  relations to `birding` and to 576 matched hobby area links (all 470 birds
+  resolve in `items.json`).
 
 - **Birds (`birds.json`):** 470 class-796 bird items with DE/EN/FR names,
   Elvish name and gloss, the class/subclass/type/found-in/habitats parsed from
@@ -199,10 +223,42 @@ The build carries 2,393,140 edges in eight edge files.
 | encounter template | 1,579 (415 missions, 173 finder, 1 prototype, 990 private; 11 hidden) |
 | bird | 470 |
 | relic | 706 |
+| area | 679 client rows; `area_tree`: 8 regions, 78 zones, 638 area nodes |
 
 Hidden quests and deeds (test and developer content) stay in the data and are
 **flagged**, not dropped, so a consumer can decide. See `hidden` /
 `hidden_reason`.
+
+### Area tree and area fields
+
+`catalogue.json` is **schema 2** since the 2026-12-15 area migration.
+`area_tree` nodes have `key`, `labels` (DE/EN/FR) and `parent`. Client-derived
+area nodes add `client_ids` (sorted 8-digit uppercase hex client area ids; one
+node per zone and English name with all merged duplicates) and `icon` (nonzero
+client `Area_Icon`). Hidden client nodes carry `hidden: true` and
+`hidden_reason` (`test` or `placeholder`). The 9 zone nodes whose client area
+has the same name as the zone carry `client_ids` and `icon` instead of a
+duplicate area key. `area_aliases` maps the 21 removed legacy area keys
+(13 old multiple assignments plus 8 spelling variants) to their canonical key;
+consumers must resolve persisted old keys through it. The visible order stays
+8 regions and 78 zones; `area_tree` has 724 keys (8 regions, 78 zones, 638
+area nodes). `area_names` maps English area names to DE/EN/FR.
+
+`areas.json` (schema 1, `kind: "areas"`) carries every client row keyed by
+8-digit uppercase id: localized `name` (DE/EN/FR), `territory` id, `region` id,
+`icon`, resolved `zone` (`zone:...` or null), `tree_key` (area node, or zone
+node for self-merged rows, or null), `status` (`assigned`, `duplicate`,
+`hidden`), `hidden`/`hidden_reason` (`test`/`placeholder`), `duplicate_of`
+(canonical client id on duplicate rows) and `merged_into` (zone key on
+self-merged rows). Top-level `regions`, `territories` and `areas` maps carry
+the localized names and parents; `counts` records 5 regions, 86 territories
+(82 names), 679 areas (606 names, 52 duplicate names / 73 extra rows), 611
+assigned (602 to area nodes, 9 to zone nodes), 53 duplicate (49 / 4), 15
+hidden (6 test, 9 placeholder; 8 in the tree, 7 unmapped in Hithaeglir and
+Seamia), 9 merged zones (13 rows). The canonical client id is the lowest
+8-digit hex id of a duplicate group; its icon is the node icon. Full field
+rules are in `docs/sources.md` of
+[lotro-dat-exporter](https://github.com/Sirhexalot/lotro-dat-exporter).
 
 ### Quest fields
 

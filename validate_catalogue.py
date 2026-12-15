@@ -127,6 +127,36 @@ def main() -> int:
         'deed': ids['deeds'],
         'area': {entry['key'] for entry in catalogue.get('area_tree', [])},
     }
+    for old_key, new_key in (catalogue.get('area_aliases') or {}).items():
+        if new_key not in known['area']:
+            problems.append('catalogue.json: area alias %s -> unknown %s'
+                            % (old_key, new_key))
+        if old_key in known['area']:
+            problems.append('catalogue.json: aliased area key still in tree: %s'
+                            % old_key)
+    area_rows = data('areas.json')
+    if area_rows is not None:
+        rows = area_rows.get('areas') or {}
+        if area_rows.get('count') != len(rows):
+            problems.append('areas.json: count != rows')
+        mapped = 0
+        for aid, row in rows.items():
+            key = row.get('tree_key')
+            if key:
+                mapped += 1
+                if key not in known['area']:
+                    problems.append('areas.json: %s points at unknown area %s'
+                                    % (aid, key))
+            if row.get('status') not in ('assigned', 'duplicate', 'hidden'):
+                problems.append('areas.json: %s bad status %r'
+                                % (aid, row.get('status')))
+            if row.get('duplicate_of') and row['duplicate_of'] not in rows:
+                problems.append('areas.json: %s unknown duplicate_of %s'
+                                % (aid, row['duplicate_of']))
+            if row.get('status') in ('assigned', 'duplicate') and not key:
+                problems.append('areas.json: %s without tree key' % aid)
+        notes.append('areas.json: %d client rows, %d mapped to area_tree'
+                     % (len(rows), mapped))
     items = data('items.json')
     if items:
         known['item'] = set(items.get('items') or {})
