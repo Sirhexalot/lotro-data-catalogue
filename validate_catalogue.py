@@ -10,6 +10,9 @@ Checks:
      types (virtue, emote, level) are counted and reported, not treated as
      errors
   5. every edge kind belongs to the closed vocabulary
+  6. for catalogue schema 3: epic_chains, epic_stations and the per-quest
+     `epic` fields are present, consistent across languages, refer to known
+     quests/stations, and `implies` is transitive and strictly earlier
 
 Exit code 0 when everything checks out, 1 otherwise.
 
@@ -120,6 +123,128 @@ def main() -> int:
                                 % (kind, locales[0], locale))
         ids[kind] = base
         notes.append('%s: %d ids in %d languages' % (kind, len(base), len(locales)))
+
+    # 2b. epic story model (catalogue schema 3): chains, stations and
+    # per-quest fields must agree across all languages and be internally
+    # consistent (unique stations, contiguous chain orders, valid members
+    # and transitive earlier implications).
+    if catalogue.get('schema', 0) >= 3:
+        chains = catalogue.get('epic_chains') or []
+        stations = catalogue.get('epic_stations') or []
+        chain_by_id = {chain.get('id'): chain for chain in chains}
+        if len(chain_by_id) != len(chains):
+            problems.append('epic_chains: duplicate chain id')
+        if sorted(chain.get('order') for chain in chains) != list(range(1, len(chains) + 1)):
+            problems.append('epic_chains: chain orders are not 1..n')
+        station_by_id = {station.get('id'): station for station in stations}
+        if len(station_by_id) != len(stations):
+            problems.append('epic_stations: duplicate station id')
+        book_stations = set()
+        for chain in chains:
+            for book in chain.get('books') or []:
+                for sid in book.get('stations') or []:
+                    book_stations.add(sid)
+                    if sid not in station_by_id:
+                        problems.append('epic_chains: %s names unknown station %s'
+                                        % (chain.get('id'), sid))
+        if set(station_by_id) - book_stations:
+            problems.append('epic_stations: %d stations missing from epic_chains'
+                            % len(set(station_by_id) - book_stations))
+        orders_by_chain: dict[str, list[int]] = {}
+        for sid, station in station_by_id.items():
+            if station.get('chain') not in chain_by_id:
+                problems.append('epic_stations: %s unknown chain %s'
+                                % (sid, station.get('chain')))
+            orders_by_chain.setdefault(station.get('chain'), []).append(station.get('order'))
+            members = station.get('members') or []
+            if not members or len(members) != len(set(members)):
+                problems.append('epic_stations: %s empty or duplicate members' % sid)
+            if not set(members).issubset(ids['quests']):
+                problems.append('epic_stations: %s unknown member' % sid)
+            for implied in station.get('implies') or []:
+                if implied not in station_by_id:
+                    problems.append('epic_stations: %s implies unknown station %s'
+                                    % (sid, implied))
+                elif station_by_id[implied].get('chain') != station.get('chain'):
+                    problems.append('epic_stations: %s implies cross-chain %s'
+                                    % (sid, implied))
+                elif station_by_id[implied].get('order', 0) >= station.get('order', 0):
+                    problems.append('epic_stations: %s implies not-earlier %s'
+                                    % (sid, implied))
+            if not set(station.get('implies') or []).issubset({
+                    other for other in station_by_id
+                    if station_by_id[other].get('chain') == station.get('chain')
+                    and station_by_id[other].get('order', 0) < station.get('order', 0)}):
+                problems.append('epic_stations: %s implies bad order' % sid)
+            implied_set = set(station.get('implies') or [])
+            for implied in implied_set:
+                other = station_by_id.get(implied)
+                if other and not set(other.get('implies') or []).issubset(implied_set):
+                    problems.append('epic_stations: implies not transitive %s -> %s'
+                                    % (sid, implied))
+        for chain_id, orders in orders_by_chain.items():
+            if sorted(orders) != list(range(1, len(orders) + 1)):
+                problems.append('epic_stations: %s orders are not 1..n' % chain_id)
+        locale_epic: dict[str, dict[str, dict]] = {}
+        for locale in locales:
+            rows = {row['id']: row for row in catalogue.get('quests', {}).get(locale, [])}
+            current = {}
+            for qid, row in rows.items():
+                fields = row.get('epic')
+                if fields is None:
+                    continue
+                current[qid] = fields
+                sid = fields.get('station')
+                if fields.get('role') == 'side':
+                    for key in ('station', 'order', 'variants', 'implies'):
+                        if key in fields:
+                            problems.append('catalogue.json[%s]: side quest %s has %s'
+                                            % (locale, qid, key))
+                    if fields.get('counts_progress'):
+                        problems.append('catalogue.json[%s]: side quest %s counts progress'
+                                        % (locale, qid))
+                    continue
+                station = station_by_id.get(sid)
+                if station is None:
+                    problems.append('catalogue.json[%s]: quest %s unknown station %s'
+                                    % (locale, qid, sid))
+                    continue
+                if qid not in (station.get('members') or []):
+                    problems.append('catalogue.json[%s]: quest %s not in station members'
+                                    % (locale, qid))
+                if fields.get('order') != station.get('order'):
+                    problems.append('catalogue.json[%s]: quest %s station order differs'
+                                    % (locale, qid))
+                expected_variants = sorted(set(station.get('members') or []) - {qid})
+                if (fields.get('variants') or []) != expected_variants:
+                    problems.append('catalogue.json[%s]: quest %s variants differ'
+                                    % (locale, qid))
+                if (fields.get('implies') or []) != (station.get('implies') or []):
+                    problems.append('catalogue.json[%s]: quest %s implies differ'
+                                    % (locale, qid))
+                if fields.get('counts_progress') != station.get('counts_progress'):
+                    problems.append('catalogue.json[%s]: quest %s counts_progress differs'
+                                    % (locale, qid))
+                if fields.get('chain') != station.get('chain'):
+                    problems.append('catalogue.json[%s]: quest %s chain differs'
+                                    % (locale, qid))
+            locale_epic[locale] = current
+            if len(current):
+                notes.append('epic[%s]: %d quests in %d stations, %d chains'
+                             % (locale, len(current), len(stations), len(chains)))
+        base_locale = locales[0] if locales else None
+        if base_locale:
+            base = locale_epic.get(base_locale, {})
+            for locale in locales[1:]:
+                if locale_epic.get(locale, {}) != base:
+                    problems.append('epic: fields differ between %s and %s'
+                                    % (base_locale, locale))
+        for sid, station in station_by_id.items():
+            for member in station.get('members') or []:
+                fields = locale_epic.get(locales[0], {}).get(member) if locales else None
+                if fields is None or fields.get('station') != sid:
+                    problems.append('epic_stations: %s member %s does not point back'
+                                    % (sid, member))
 
     # 3./4. known ids per entity type
     known: dict[str, set[str]] = {

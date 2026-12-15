@@ -39,7 +39,7 @@ Sizes below are for the 2026-12-15 build.
 
 | Group | Files | Packed |
 |---|---|---|
-| `quests` | `catalogue.json`, `catalogue-details-<lang>.json`, `edges-<lang>.json`, `npcs.json` | 27.3 MB |
+| `quests` | `catalogue.json`, `catalogue-details-<lang>.json`, `edges-<lang>.json`, `npcs.json` | 27.5 MB |
 | `items` | `items.json`, `item-edges.json`, `item-sets.json`, `item-stats.json`, `item-variants-<lang>.json` | 11.8 MB |
 | `recipes` | `recipes.json`, `recipe-edges.json` | 0.7 MB |
 | `vendors` | `vendors.json`, `vendor-edges.json` | 1.3 MB |
@@ -62,11 +62,35 @@ Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 ### Build 2026-12-15
 
 The 2026-12-15 build packs the client patch of 09.12.2026 (`data_date:
-2026-12-09`): 57 files, 62,250,260 bytes packed, 915,965,460 bytes unpacked.
-Record and edge counts stay at 15,702 quests, 5,536 deeds and 2,393,140 edges;
-the existing entities gain fields that were already in the client export, and
-two optional entity files are added. The 2026-12-15 build was refreshed after
-the area migration (catalogue schema 2):
+2026-12-09`): 57 files, 62,515,825 bytes (59.6 MiB) packed, 924,622,460 bytes
+unpacked. Record and edge counts stay at 15,702 quests, 5,536 deeds and
+2,393,140 edges; the existing entities gain fields that were already in the
+client export, and two optional entity files are added. The 2026-12-15 build
+was refreshed after the area migration (catalogue schema 2) and now carries
+the epic story model (catalogue schema 3):
+
+- **Epic story model:** 1,554 epic quests (1,551 visible, 3 hidden developer
+  placeholders) form 10 chains with 61 book sections and 908 chapter stations
+  (Vol. I 159, Vol. II 87, Vol. III 169, Vol. IV 80, Vol. V 8, Before the
+  Shadow 37, Black Book of Mordor 91, Legacy of Durin 75, Song of Waves and
+  Wind 167, Verses of Victory 35). Every epic quest carries an `epic` object:
+  `chain`, `chain_order`, optional `start`, `book`, `book_order`, `book_kind`,
+  `role` (`chapter`, `instance`, `side`), optional `side_kind`, optional
+  `station`, `chapter`, `order`, `counts_progress`, optional `variants` (other
+  quest ids of the same chapter station) and optional `implies` (transitively
+  earlier station ids of the same linear chain). `catalogue.json` gains
+  top-level `epic_chains` (chains, books, station ids) and `epic_stations`
+  (908 stations with sorted `members`, `implies`, `kind`, `order` and
+  `counts_progress`). Before the Shadow is a starting epic (`start: true`).
+  Implication is derived from the client graph, not chapter numbers alone, so
+  parallel branches (Vol. I Book 3 Chapters 4-6), off-spine chapters (Black
+  Book 3.2/3.3) and the unnumbered Halros choice (Vol. III Book 1 between
+  Chapters 4 and 5) do not create false mandatory edges. Raw quest fields and
+  `pq` are unchanged; `Quests_<lang>.lua` gains a nested `ep` table with short
+  keys. Details and edges files also carry schema 3; their records are
+  otherwise unchanged (the catalogue hash is pinned in files that reference
+  it). Field contract and consumer recipe:
+  [docs/catalogue-epic.md](https://github.com/Sirhexalot/lotro-dat-exporter/blob/main/docs/catalogue-epic.md).
 
 - **Areas (`areas.json`) and area tree:** all 679 client class-690 area rows
   stay explicit (606 names, 52 duplicate names over 73 extra rows; 611
@@ -78,10 +102,10 @@ the area migration (catalogue schema 2):
   node. 21 removed legacy keys are mapped in `area_aliases`. 527 quests and 12
   deeds moved to the client territory's zone / `(King's Gondor)` area;
   `located_in` edges and the structured fields follow. Thematic branches are
-  unchanged. `catalogue.json`, details and edges are **schema 2** (`areas.json`
-  is schema 1); `builder_schema` is 4. Downstream `warbands.json` (21 area
-  links) and source hashes in `birds.json`, `missions.json` and
-  `encounters.json` changed accordingly.
+  unchanged. The area migration was published as schema 2 (`areas.json` is
+  schema 1); schema 3 supersedes it with the epic story model above. Downstream
+  `warbands.json` (21 area links) and source hashes in `birds.json`,
+  `missions.json` and `encounters.json` changed accordingly.
 - **Birds (`birds.json`):** 470 class-796 bird items with DE/EN/FR names,
   Elvish name and gloss, the class/subclass/type/found-in/habitats parsed from
   each localized Description block, `ItemQuality` quality with label, numeric
@@ -231,8 +255,9 @@ Hidden quests and deeds (test and developer content) stay in the data and are
 
 ### Area tree and area fields
 
-`catalogue.json` is **schema 2** since the 2026-12-15 area migration.
-`area_tree` nodes have `key`, `labels` (DE/EN/FR) and `parent`. Client-derived
+`catalogue.json` is **schema 3** since the 2026-12-15 epic story model;
+schema 2 in the same build introduced the complete area tree. `area_tree`
+nodes have `key`, `labels` (DE/EN/FR) and `parent`. Client-derived
 area nodes add `client_ids` (sorted 8-digit uppercase hex client area ids; one
 node per zone and English name with all merged duplicates) and `icon` (nonzero
 client `Area_Icon`). Hidden client nodes carry `hidden: true` and
@@ -267,6 +292,7 @@ rules are in `docs/sources.md` of
 | `id` | stable eight-digit hex id |
 | `name` | display name |
 | `level` | quest level |
+| `epic` | epic story fields for epic-category quests: `chain`, `book`, `station`, `order`, `role`, `side_kind`, `counts_progress`, `variants`, `implies`, `start` (see `catalogue-epic.md`) |
 | `min_level` | minimum character level where the source states one |
 | `path` | area path as `[{key, label}]`, region → zone → area |
 | `regions`, `zones`, `areas` | language-neutral keys from `area_tree` (`region:…`, `zone:…`, `area:Zone:Area`), sorted and unique; empty when no source evidences one |
@@ -492,9 +518,9 @@ keys and 2 zone keys over 2026-12-13.
 
 | Value | Meaning |
 |---|---|
-| `schema: 1` | the format of these data files |
+| `schema: 3` | the format of these data files (catalogue schema 3 since 2026-12-15; schema 2 added the area tree, schema 3 the epic story model) |
 | `generator_version` | the release of the tool that wrote them (`llb.__version__`) |
-| `builder_schema: 3` | the revision of the builder logic that produced them |
+| `builder_schema: 4` | the revision of the builder logic that produced them |
 | `data_date` | the client patch date the build comes from (present in newer builds) |
 
 The format, the generator and the builder revision are deliberately separate:
@@ -503,8 +529,8 @@ revision says nothing about the format. `data_date` is provenance, not a
 version. The
 generator version is a statement, not a check — the validator only reports it.
 
-- Field and edge names are **stable within schema 1**. A removal or rename gets a
-  new schema number and a note here.
+- Field and edge names are **stable within a schema**. A removal or rename gets
+  a new schema number and a note here; schema 3 only adds fields.
 - New optional fields can appear without a version bump; consumers must ignore
   unknown fields.
 - A build's `manifest.json` records the files, groups, sizes and hashes.
@@ -546,6 +572,8 @@ python3 validate_catalogue.py --build 2026-12-07
 ```
 
 Verifies the manifest against the files (packed and unpacked sizes and hashes),
-that the three languages carry the same ids, that every edge starts at an entity
-this dataset holds, that every target type this dataset holds resolves, and that
-every edge kind belongs to the closed vocabulary.
+that the three languages carry the same ids, that the epic chains, stations and
+per-quest `epic` fields agree across languages and are internally consistent,
+that every edge starts at an entity this dataset holds, that every target type
+this dataset holds resolves, and that every edge kind belongs to the closed
+vocabulary.
