@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-15",
- "generated_utc": "2026-12-15T09:35:27Z",
+ "generated_utc": "2026-12-15T10:43:51Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -78,6 +78,12 @@
   "relics": [
    "relics.json.gz"
   ],
+  "birds": [
+   "birds.json.gz"
+  ],
+  "encounters": [
+   "encounters.json.gz"
+  ],
   "other": [
    "allegiances.json.gz",
    "cosmetic-pets.json.gz",
@@ -106,6 +112,14 @@
    "sha256": "dac0d97102d40b4e41d5bf56f5d16da6606e424e28a960c3e5b294cb0e452da0",
    "uncompressed_size": 64650,
    "uncompressed_sha256": "fda9f80a02197c087f09897c2098056c8a947936fbe642ce66fd68042f0eebb6"
+  },
+  {
+   "name": "birds.json.gz",
+   "group": "birds",
+   "size": 89831,
+   "sha256": "f04d04ca6b6018a28e9c9156f7257840d8caa726d02a9b3cd15be35fcec61662",
+   "uncompressed_size": 747601,
+   "uncompressed_sha256": "5e8226ecdebe08e128e9342fb2e502b8b449acb376150f019e19e4fc2b1930f5"
   },
   {
    "name": "catalogue-details-de.json.gz",
@@ -242,6 +256,14 @@
    "sha256": "627c3c30e4587bb79604d429a1e5de30081cccb99f37becadc70ba37b9f83b23",
    "uncompressed_size": 337073,
    "uncompressed_sha256": "da3723641aea46151794381a4f92d4ef8458f475c3245a4291768427d596580a"
+  },
+  {
+   "name": "encounters.json.gz",
+   "group": "encounters",
+   "size": 446654,
+   "sha256": "03b142fbbf5459713d421081a07c9a775d235b5c68578e270d4b95abb166615c",
+   "uncompressed_size": 1520648,
+   "uncompressed_sha256": "787f19628e52c7b76cdbe72a538735a9c8154bc04b936f70a11d1f00f079f215"
   },
   {
    "name": "factions.json.gz",

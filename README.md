@@ -1,9 +1,9 @@
 # LOTRO catalogue data
 
 A normalised catalogue of The Lord of the Rings Online: quests, deeds, items,
-recipes, vendors, containers, instances, landmarks, classes and the world
-tables — German, English and French, with stable ids and the **relations between
-the entries already resolved**.
+recipes, vendors, containers, instances, missions, encounter templates, birds,
+landmarks, classes and the world tables — German, English and French, with
+stable ids and the **relations between the entries already resolved**.
 
 This is not a raw export. A raw export carries the client's property map
 (`Quest_QuestTreasureDID`, `Usage_QuestRequirements`, `Quest_Category` …). Here
@@ -53,6 +53,8 @@ Sizes below are for the 2026-12-15 build.
 | `baubles` | `baubles.json` | 0.01 MB |
 | `collections` | `collections.json` | 0.002 MB |
 | `relics` | `relics.json` | 0.06 MB |
+| `birds` | `birds.json` | 0.09 MB |
+| `encounters` | `encounters.json` | 0.43 MB |
 | `other` | `allegiances.json`, `cosmetic-pets.json`, `dungeons.json`, `emotes.json`, `hobbies.json`, `housing.json`, `missions.json`, `reputation-modifiers.json`, `warbands.json` | 0.4 MB |
 
 Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
@@ -60,9 +62,26 @@ Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 ### Build 2026-12-15
 
 The 2026-12-15 build packs the client patch of 09.12.2026 (`data_date:
-2026-12-09`): 54 files, 61,620,801 bytes packed, 913,086,494 bytes unpacked.
+2026-12-09`): 56 files, 62,157,286 bytes packed, 915,354,743 bytes unpacked.
 Record and edge counts stay at 15,702 quests, 5,536 deeds and 2,393,140 edges;
-the existing entities gain fields that were already in the client export:
+the existing entities gain fields that were already in the client export, and
+two optional entity files are added:
+
+- **Birds (`birds.json`):** 470 class-796 bird items with DE/EN/FR names,
+  Elvish name and gloss, the class/subclass/type/found-in/habitats parsed from
+  each localized Description block, `ItemQuality` quality with label, numeric
+  `bird_type`/`bird_call`, icons and background, and evidenced relations to
+  `birding` and to 576 matched hobby area links (all 470 birds resolve in
+  `items.json`).
+- **Encounter templates (`encounters.json`):** all 1,579 client records of
+  classes 2651 and 1368 (586 + 993): 415 missions, 173 finder templates, 1
+  prototype and 990 private instance templates; 11 hidden (3 filtered, 1
+  placeholder, 1 prototype, 6 test). Localized names/descriptions, WorldJoin
+  type/cluster labels, group sizes, player limits, level bands, difficulty
+  tiers, linked quest references, positive duration, delving flag, content
+  layer, milestone and public-instance flag are read from the templates. The
+  167 finder instances in `instances.json` and 415 missions in `missions.json`
+  stay unchanged.
 
 - **Items:** `value`, `icon_background`, `icon_shadow`, `icon_underlay`,
   `item_class` and localized `item_class_label` (152,232 items carry a class;
@@ -168,6 +187,8 @@ The build carries 2,393,140 edges in eight edge files.
 | collection | 29 (22 mount sets, 7 pet sets) |
 | warband | 84 |
 | mission | 415 (3 hidden) |
+| encounter template | 1,579 (415 missions, 173 finder, 1 prototype, 990 private; 11 hidden) |
+| bird | 470 |
 | relic | 706 |
 
 Hidden quests and deeds (test and developer content) stay in the data and are
@@ -262,7 +283,7 @@ hobbit/dwarf and once for man/elf/beorning/high-elf.
 Fields are **sparse by design**: a record carries only what the source evidences.
 A missing field means "not stated", never "zero" or "no".
 
-### Warband, mission and relic fields
+### Warband, mission, encounter, bird and relic fields
 
 A warband is one landscape leader, keyed by its creature id: localized name,
 title and description, level, area path and area, the places it patrols, its
@@ -275,6 +296,28 @@ player and group sizes, difficulty tiers, `delving_eligible`, linked quest, area
 path and area, repeatability, loot, `requires` and `hidden` (with
 `hidden_reason`) for the three test entries. A field appears only where the
 source states it.
+
+An encounter template is keyed by its client id: `class_index`, structural
+`kind` (`mission`, `finder_instance`, `prototype` or `private_instance`),
+localized name and description, optional `encounter_type`, WorldJoin `type`/
+`type_label` and `cluster_id`/`cluster`, `group_sizes`, `max_players`, `levels`,
+`difficulty_tiers`, linked quest ids (`quest`, `quests`, `featured_instance`,
+`associated_quests`, `random_bestowal_quests`, `epic_quest`), positive
+`duration_minutes`, `delving_eligible`, `content_layer`, `milestone`,
+`public_instance` and `hidden`/`hidden_reason` for test, prototype and
+hidden-quest templates. All 1,579 templates of classes 2651 and 1368 are in
+this file; `instances.json` remains the 167-entry finder selection and
+`missions.json` the 415 mission subset.
+
+A bird is keyed by its class-796 client id (the same key as `items.json`):
+localized cleaned `name`, the raw `description` block with real line breaks,
+parsed localized `class`, `subclass`, `type`, `found_in` and `habitats`,
+`elvish_name` and `elvish_gloss`, `quality` (`code`, item key and localized
+enum `label`), numeric `bird_type` and `bird_call`, `icon`, `icon_large`,
+`icon_background`, `hobby`/`hobby_id` (`birding`) and `areas` with the area
+record id and names, `min_proficiency`/`max_proficiency`, `weight`,
+`catalogue_area` and the matched `area_key`. Parsing rules and label sources
+are documented in `docs/sources.md` of the exporter repository.
 
 A relic is keyed by its client id: localized name, `type` and `types`
 (`SETTING`, `GEM`, `RUNE`, `CRAFTED_RELIC`), tier, item level, the slots it fits
