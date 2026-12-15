@@ -35,23 +35,54 @@ gunzip -c 2026-12-07/catalogue.json.gz | head -c 200
 `manifest.json` in a build names the group of every file, so a consumer can
 fetch only what it needs:
 
+Sizes below are for the 2026-12-14 build.
+
 | Group | Files | Packed |
 |---|---|---|
-| `quests` | `catalogue.json`, `catalogue-details-<lang>.json`, `edges-<lang>.json` | 16.6 MB |
-| `items` | `items.json`, `item-edges.json`, `item-sets.json` | 8.6 MB |
+| `quests` | `catalogue.json`, `catalogue-details-<lang>.json`, `edges-<lang>.json`, `npcs.json` | 19.4 MB |
+| `items` | `items.json`, `item-edges.json`, `item-sets.json`, `item-stats.json`, `item-variants-<lang>.json` | 10.6 MB |
 | `recipes` | `recipes.json`, `recipe-edges.json` | 0.7 MB |
 | `vendors` | `vendors.json`, `vendor-edges.json` | 1.3 MB |
 | `containers` | `containers.json`, `container-edges.json` | 10.6 MB |
 | `instances` | `instances.json`, `instance-edges.json` | 0.1 MB |
 | `landmarks` | `landmarks.json` | 0.2 MB |
-| `classes` | `classes.json`, `class-enums.json`, `skills.json`, `effects.json`, `traits.json`, `trait-trees.json` | 1.4 MB |
-| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json` | 1.9 MB |
+| `classes` | `classes.json`, `class-enums.json`, `skills.json`, `effects.json`, `traits.json`, `trait-trees.json`, `races.json`, `professions.json` | 1.5 MB |
+| `world` | `factions.json`, `travel.json`, `stats.json`, `mobs.json`, `disenchantments.json`, `titles.json`, `virtues.json`, `milestones.json` | 3.9 MB |
 | `mounts` | `mounts.json` | 0.04 MB |
 | `tasks` | `tasks.json` | 0.2 MB |
-| `baubles` | `baubles.json` | 0.03 MB |
-| `collections` | `collections.json` | 0.02 MB |
+| `baubles` | `baubles.json` | 0.01 MB |
+| `collections` | `collections.json` | 0.002 MB |
+| `relics` | `relics.json` | 0.06 MB |
+| `other` | `allegiances.json`, `cosmetic-pets.json`, `dungeons.json`, `emotes.json`, `hobbies.json`, `housing.json`, `missions.json`, `reputation-modifiers.json`, `warbands.json` | 0.32 MB |
 
 Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
+
+### Build 2026-12-14
+
+The 2026-12-14 build packs the client patch of 09.12.2026 (`data_date:
+2026-12-09`): 54 files, 51,230,492 bytes packed, 787,121,087 bytes unpacked.
+Record and edge counts match 2026-12-13 (15,702 quests, 5,536 deeds and
+2,393,140 edges in eight edge files). What is new is the explicit structure on
+deeds and quests and the grown `area_tree`:
+
+- Deeds and quests carry language-neutral `regions`, `zones`, `areas` and
+  `place_sources` keys from `area_tree`; the existing localized `path` stays
+  unchanged. The fields are identical in the DE, EN and FR lists.
+- Deeds add `type`, `class`, `deed_filter`, `deed_tab` and `deed_group`.
+  Among the 5,530 visible deeds: slayer 2,273, reputation 1,203, class 674,
+  explorer 503, lore 501, event 375, race 1.
+- Quests add `category_id`, `topic`, `class`, `origin`, `event` and
+  `world_event_ids`. Among the 15,128 visible quests: regional 10,171, epic
+  1,551, mission 699, event 652, instance 628, task 540, class 181, craft 154,
+  allegiance 148, neighbour 111, special 99, origin 93, reputation 46, delving
+  42, housing 13.
+- `area_tree` grows from 218 to 655 keys: 8 regions, 78 zones and 569 areas
+  (+435 area keys and +2 zone keys over 2026-12-13). `area_names` stays at
+  1,610 entries.
+
+The field rules and sources are documented in
+`docs/catalogue-structure.md` of
+[lotro-dat-exporter](https://github.com/Sirhexalot/lotro-dat-exporter).
 
 ### Build 2026-12-13
 
@@ -107,6 +138,14 @@ Hidden quests and deeds (test and developer content) stay in the data and are
 | `level` | quest level |
 | `min_level` | minimum character level where the source states one |
 | `path` | area path as `[{key, label}]`, region → zone → area |
+| `regions`, `zones`, `areas` | language-neutral keys from `area_tree` (`region:…`, `zone:…`, `area:Zone:Area`), sorted and unique; empty when no source evidences one |
+| `place_sources` | provenance of the place fields (e.g. `quest_category:<code>`, `quest_category_alias:<label>`, `instance_cluster:<id>`, `did_position:<npc id>`, `locations:<area id>`, `path:<key>`) |
+| `category_id` | raw client `Quest_Category` value |
+| `topic` | journal topic: `regional`, `epic`, `mission`, `instance`, `event`, `class`, `origin`, `craft`, `task`, `delving`, `allegiance`, `neighbour`, `housing`, `special` or `reputation` |
+| `class` | class keys from a class category and/or the required-class list, sorted; optional |
+| `origin` | origin category (`Hobbit`, `Human`, `Elf`, `Dwarf`, `High Elf`, `Beorning`, `Stout-axe`, `River Hobbit`); optional |
+| `event` | festival or event key (`yule`, `spring`, `summer`, `harvest_fall`, `farmers_faire`, `midsummer`, `anniversary`, `baggins_birthday`, `generic_festival`, `flower_event`, `durins_day`, `thorins_hall_craft`, `hobnanigans`); optional |
+| `world_event_ids` | sorted unique raw world-event ids from the quest's requirement and objective fields; optional |
 | `giver`, `giver_position` | quest giver name and map position (map id, coordinates) |
 | `reputation` | reputation gain, with faction and tier where stated |
 | `requires_quests`, `requires_any`, `requires_other` | prerequisites: all, one of, and non-quest conditions |
@@ -119,9 +158,20 @@ Hidden quests and deeds (test and developer content) stay in the data and are
 
 ### Deed fields
 
-`id`, `name`, `level`, `path`, `lotro_points`, `reputation`, `monster_play`,
-`fellowship`, `replaced_by` (older duplicate id), `repeatable`, `hidden`,
-`hidden_reason`.
+| Field | Meaning |
+|---|---|
+| `id`, `name`, `level`, `path` | stable id, localized name, level and the existing localized path |
+| `regions`, `zones`, `areas` | language-neutral keys from `area_tree`, sorted and unique; `areas` is empty where no source names a sub-area |
+| `place_sources` | provenance of the place fields; `path:<key>` marks the path fallback, other codes name client evidence (`monster_division`, `geo_area`, `quest_category`, `quest_ref`, `deed_ref`, `locations`, `did_position`) |
+| `type` | one of `slayer`, `reputation`, `class`, `explorer`, `lore`, `event`, `race` from the client's `Accomplishment_Category` |
+| `class` | class key for specific class deeds; absent for generic class deeds and non-class deeds |
+| `deed_filter` | `explorer`, `reputation`, `lore` or `slayer` where the deed has a UI filter; optional |
+| `deed_tab` | client UI tab number (`Accomplishment_UITab`) |
+| `deed_group` | group of the tab from the client's deed UI groups; optional |
+| `lotro_points`, `reputation` | where the source states them |
+| `monster_play`, `fellowship`, `repeatable` | flags |
+| `replaced_by` | older duplicate id |
+| `hidden`, `hidden_reason` | excluded from display |
 
 ### Mount fields
 
@@ -281,7 +331,9 @@ record.
 
 `catalogue.json` carries `area_tree` (keys, labels, parent) and `area_names`
 (display names per area key), so `located_in` targets can be rendered without a
-second source.
+second source. In the 2026-12-14 build the tree holds 655 keys (8 regions, 78
+zones, 569 areas); the explicit deed and quest structure fields added 435 area
+keys and 2 zone keys over 2026-12-13.
 
 ## Schema and stability
 
