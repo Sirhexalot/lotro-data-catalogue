@@ -62,7 +62,7 @@ Everything is plain JSON inside the gzip; nothing is invented to fill a gap.
 ### Build 2026-12-15
 
 The 2026-12-15 build packs the client patch of 09.12.2026 (`data_date:
-2026-12-09`): 56 files, 62,157,286 bytes packed, 915,354,743 bytes unpacked.
+2026-12-09`): 56 files, 62,212,879 bytes packed, 915,708,574 bytes unpacked.
 Record and edge counts stay at 15,702 quests, 5,536 deeds and 2,393,140 edges;
 the existing entities gain fields that were already in the client export, and
 two optional entity files are added:
@@ -70,9 +70,11 @@ two optional entity files are added:
 - **Birds (`birds.json`):** 470 class-796 bird items with DE/EN/FR names,
   Elvish name and gloss, the class/subclass/type/found-in/habitats parsed from
   each localized Description block, `ItemQuality` quality with label, numeric
-  `bird_type`/`bird_call`, icons and background, and evidenced relations to
-  `birding` and to 576 matched hobby area links (all 470 birds resolve in
-  `items.json`).
+  `bird_type` with its exact client enum identifier `bird_type_label`
+  (`HobbyBirdType`, 587203737; literal, not localized), numeric `bird_call` (a
+  sound Data File ID without a name table), icons and background, and evidenced
+  relations to `birding` and to 576 matched hobby area links (all 470 birds
+  resolve in `items.json`).
 - **Encounter templates (`encounters.json`):** all 1,579 client records of
   classes 2651 and 1368 (586 + 993): 415 missions, 173 finder templates, 1
   prototype and 990 private instance templates; 11 hidden (3 filtered, 1
@@ -94,8 +96,11 @@ two optional entity files are added:
   `sub_species_label`, `alignment_label`, `class_label`,
   `class_filter_label`), `gender`, `trophies`, `faction` and `areas` (the
   distinct placement areas with localized names from `geo-areas.json`; 17,800
-  mobs). No `quests` convenience field: it would make the mob and catalogue
-  stages cyclic; consumers use the `targets` edges.
+  mobs). The comfort lists `quests` and `deeds` (sorted ids) are added by the
+  post-catalogue `mob-targets` stage from the `targets` edges only: 3,091 mobs
+  (2,894 with quests, 341 with deeds; 3,130 quest links and 350 deed links).
+  The edge files stay the source for objective index and unresolved creatures;
+  the mob and catalogue stages remain acyclic.
 - **Emotes:** the four chat messages `first_person`, `third_person`,
   `first_person_target` and `third_person_target`; `hidden`
   (`Emote_HideInEmotesPage`, 25), `store` (`Emote_WebStoreItem`, 67) and
@@ -111,14 +116,18 @@ two optional entity files are added:
 - **Travel:** `swift` and `paper_items` on every route, plus `sold_by` node ids
   on every route and `masters` travel-NPC ids where the selling nodes have one
   (5,301 routes).
-- **Landmarks:** all 6,000 `placements` over 2,761 landmarks; `discoverable`
-  stays out because the client's `MapNote_Discoverable` is an index, not a
-  boolean flag (documented as open).
+- **Landmarks:** all 6,000 `placements` over 2,761 landmarks; the 2,473
+  landmarks with a nonzero `MapNote_Discoverable` carry the raw enum code
+  `map_note_discoverable` and its client key `map_note_discoverable_key`
+  (enum 587202671, `Discoverable_lm_*`). It is an identity, not a boolean; 334
+  zero values and 2 absent properties stay out and no `discoverable` flag is
+  published.
 - **Quests:** `contains_instance_quest`, `can_bestow_inside_instance`,
-  `show_raid_in_journal`, `auto_share` and `pay_to_repeat_cost`; detail
-  `targets` carry the client location fields `objective_index`,
-  `condition_index`, `target_id`, `cell`, `block_x`, `block_y`, `local_x`,
-  `local_y` and `local_z`.
+  `show_raid_in_journal`, `auto_share` and `pay_to_repeat_cost` (positive
+  numeric client value only: 1,014 quests; 19 -1 and 19 0 values are omitted;
+  no currency unit is proven, so none is attached); detail `targets` carry the
+  client location fields `objective_index`, `condition_index`, `target_id`,
+  `cell`, `block_x`, `block_y`, `local_x`, `local_y` and `local_z`.
 - **Deeds:** `min_level`.
 
 ### Build 2026-12-14

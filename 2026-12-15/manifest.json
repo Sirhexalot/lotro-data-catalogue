@@ -3,7 +3,7 @@
  "generator_version": "0.1.0",
  "kind": "catalogue-build",
  "build": "2026-12-15",
- "generated_utc": "2026-12-15T10:43:51Z",
+ "generated_utc": "2026-12-15T11:39:13Z",
  "groups": {
   "quests": [
    "catalogue-details-de.json.gz",
@@ -116,10 +116,10 @@
   {
    "name": "birds.json.gz",
    "group": "birds",
-   "size": 89831,
-   "sha256": "f04d04ca6b6018a28e9c9156f7257840d8caa726d02a9b3cd15be35fcec61662",
-   "uncompressed_size": 747601,
-   "uncompressed_sha256": "5e8226ecdebe08e128e9342fb2e502b8b449acb376150f019e19e4fc2b1930f5"
+   "size": 93660,
+   "sha256": "212d049cc877c085935e6bc64fc57259e70f2e8e339e08f9c8169a09c793458d",
+   "uncompressed_size": 763261,
+   "uncompressed_sha256": "923e2732fbc3a5fef54b1283f30c14d2be62de1fc73582629fe320713dba3f7b"
   },
   {
    "name": "catalogue-details-de.json.gz",
@@ -148,10 +148,10 @@
   {
    "name": "catalogue.json.gz",
    "group": "quests",
-   "size": 2320989,
-   "sha256": "329f71a5da9569c17e6a95025517952cccc1cd3ad99c9df1c41e56fa6cb1b01d",
+   "size": 2320983,
+   "sha256": "d68b235224ae8331b09f36d35b828a3a28aaf89f606f723bfc101fa9f314b80c",
    "uncompressed_size": 35596758,
-   "uncompressed_sha256": "a5f2683997b6dd313d062baa902dd06aab50a2e7760358aff08a0470bb57639b"
+   "uncompressed_sha256": "29f1f8d75d00eb981a0ebc41114d0d5816537c9096e8c4e7b35c609c0914a833"
   },
   {
    "name": "class-enums.json.gz",
@@ -260,10 +260,10 @@
   {
    "name": "encounters.json.gz",
    "group": "encounters",
-   "size": 446654,
-   "sha256": "03b142fbbf5459713d421081a07c9a775d235b5c68578e270d4b95abb166615c",
+   "size": 446661,
+   "sha256": "fa7e83abd1ffe6d4311c216046cc2b98d69df960a8efe9f67ba78ad1cdb2b2a9",
    "uncompressed_size": 1520648,
-   "uncompressed_sha256": "787f19628e52c7b76cdbe72a538735a9c8154bc04b936f70a11d1f00f079f215"
+   "uncompressed_sha256": "7b8de7b15e6e07069507688af061cf93554d4a986dc721ff89f0716543dfe63f"
   },
   {
    "name": "factions.json.gz",
@@ -364,10 +364,10 @@
   {
    "name": "landmarks.json.gz",
    "group": "landmarks",
-   "size": 275624,
-   "sha256": "f6af955c9e8b6d01c69b646fe596286c7d989a8f61a4c3bf9fbc6a7f48f99880",
-   "uncompressed_size": 2311788,
-   "uncompressed_sha256": "c0dcf0d4f60d6a037e37f7d100a35742b077dc3c50c17bdf1ebda842d715b473"
+   "size": 306435,
+   "sha256": "33bb67946c77a71a73f60be84a44422ba66114e35674e60043f088e36497a586",
+   "uncompressed_size": 2576343,
+   "uncompressed_sha256": "24618883621971becf80a8066ebd59c6f481f89011b234b99b1de513005c7bfb"
   },
   {
    "name": "milestones.json.gz",
@@ -380,18 +380,18 @@
   {
    "name": "missions.json.gz",
    "group": "other",
-   "size": 95129,
-   "sha256": "8eb808c9e2b4532b0e0746da8b242e1bd776d2fc4a4967d905cda8d2059d453c",
+   "size": 95133,
+   "sha256": "9a9a25d62729116b6d1f962a7ab050537003874cfb60b7349f09e96e8c4b52d5",
    "uncompressed_size": 384928,
-   "uncompressed_sha256": "7fc340c0b616eeead9095cdd3c6c601db4e12a98738ab9e4e404f36b16def0d8"
+   "uncompressed_sha256": "31aca39e6fa605995ce5d79b360a2ccb60906ee1bf638b6ce4169f2ec9160d60"
   },
   {
    "name": "mobs.json.gz",
    "group": "world",
-   "size": 3244185,
-   "sha256": "45f51e5612c0a3cdf7cd7c1feb1b5d9f228be7d0e3cc71f584b3eb92ddfeb1c7",
-   "uncompressed_size": 46718663,
-   "uncompressed_sha256": "283ef093b8335a42b64b52ae018c8654901bbe1e5bc96aa8440a291c467102c0"
+   "size": 3265130,
+   "sha256": "99a68f1c2d0e4413659a49f8aaf68627ed9414666a56443de382cb5c507b5d53",
+   "uncompressed_size": 46792279,
+   "uncompressed_sha256": "6c32ea86b1986c2c75c53e026457a9f68b990dba68fdd88657766ce6d9dcf769"
   },
   {
    "name": "mounts.json.gz",
@@ -540,10 +540,10 @@
   {
    "name": "warbands.json.gz",
    "group": "other",
-   "size": 23946,
-   "sha256": "64aee4cdca88ef2f2434696d03c3f2397be67ef24874c4da87b8e7f5a0cfbb32",
+   "size": 23949,
+   "sha256": "d0f4efa62fe68fa68fd382981a6f638b60de7bde21cc79332b09dfa2cd769d04",
    "uncompressed_size": 136631,
-   "uncompressed_sha256": "c112fb4eec7eb5bf85df7270dd5149bb6360564ee36454402032ce6bf7f9b02b"
+   "uncompressed_sha256": "201a37b4629050568aab7c92ef8c39a0df0fa5a70b01a81790a00723047ff460"
   }
  ]
 }
